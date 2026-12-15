@@ -1,0 +1,1812 @@
+{
+  "1.43559E+13": {
+    "awb": "1.43559E+13",
+    "aliases": [
+      "1.43559E+13"
+    ],
+    "parcelPickedUpDate": "02-09-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Satyendra Kr. Nonia",
+    "toAddress": "Branch Code - 6381 // HDFC BANK LTD, Gr.Floor, Shop No. 5D/127, Jhajhar Road, Dankaur, Gautam Buddha Nagar, Uttar Pradesh 203201",
+    "toCity": "Dankaur",
+    "toPincode": "203201",
+    "toPhoneNumber": "7838852069",
+    "material": "ATM 2way (SV) - 01 (ME),Cmos battery - 01 (ME),shutter sensor -1 (ME),DATA AIRTEL SIM. - 01",
+    "courierPartner": "Xpressbees",
+    "boxes": "1",
+    "serviceMode": "Express",
+    "zone": "North 1",
+    "odaLocation": "ODA",
+    "eta": "09 Sep 2026",
+    "remarks": "15 Oct - BOM/BDP, Mumbai - RTO Delived",
+    "currentStatus": "RTO - Delivered",
+    "custodyConfirmedBy": "Ganesh / Sagar",
+    "origin": "Mumbai (400078)",
+    "destination": "Dankaur (203201)",
+    "route": "Mumbai (400078) → Dankaur (203201)",
+    "currentLocation": "BOM/BDP, Mumbai",
+    "lastUpdated": "15 Oct",
+    "bookingDate": "02-09-2026",
+    "statusTone": "warning",
+    "statusIcon": "assignment_return",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "02-09-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "02-09-2026",
+        "title": "Carrier Handover",
+        "location": "Xpressbees (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "15 Oct",
+        "title": "Return Transit",
+        "location": "BOM/BDP, Mumbai"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "15 Oct",
+        "title": "RTO - Delivered",
+        "location": "BOM/BDP, Mumbai"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.415Z",
+    "isSample": false
+  },
+  "1.03965E+13": {
+    "awb": "1.03965E+13",
+    "aliases": [
+      "1.03965E+13"
+    ],
+    "parcelPickedUpDate": "08-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Dheeraj Kumar",
+    "toAddress": "Branch Code - 11024 // Hdfc Bank Ltd., GRD.FLOOR, 20-1, DEORAORAMBHAJIRAODESHMUKH ROAD,VIVEKANAND COLONY,RUKHMINI NAGAR, DIST.AMRAVATI,MAHARASHTRA - 444606",
+    "toCity": "AMRAVATI",
+    "toPincode": "444606",
+    "toPhoneNumber": "7992465064",
+    "material": "USB Extender 30 M Range - 01 (ME),RJ45 connector - 2 (ME),magnetic contact sensor - 01 (ME),shutter sensor - 01 (ME),VI Data Sim card - 01,2 MP IP IR bullet camera WITH SD CARD SLOT - 01 (ME)",
+    "courierPartner": "Delhivery",
+    "boxes": "1",
+    "serviceMode": "Express",
+    "zone": "west",
+    "odaLocation": "Standard",
+    "eta": "13 Oct 2026",
+    "remarks": "12 Oct - Amravati_Sashinagar_D - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Dheeraj Kumar - 7992465064",
+    "origin": "Mumbai (400078)",
+    "destination": "AMRAVATI (444606)",
+    "route": "Mumbai (400078) → AMRAVATI (444606)",
+    "currentLocation": "Amravati_Sashinagar_D",
+    "lastUpdated": "12 Oct",
+    "bookingDate": "08-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "08-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "08-10-2026",
+        "title": "Carrier Handover",
+        "location": "Delhivery (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "12 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Amravati_Sashinagar_D"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "12 Oct",
+        "title": "Delivery Completed",
+        "location": "AMRAVATI (444606)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.420Z",
+    "isSample": false
+  },
+  "10396510048672 // 10396510048683": {
+    "awb": "10396510048672 // 10396510048683",
+    "aliases": [
+      "10396510048672",
+      "10396510048683"
+    ],
+    "parcelPickedUpDate": "01-10-2026",
+    "fromContactName": "Amrish Pathak",
+    "fromAddress": "HDFC BANK LTD,Branch Code - 3337 //Ground Floor, Khedut Shahkari Sangh, Near Surat District Co-Op Bank, Main Bazar, Madhi -Taluka - Bardoli, Dist. Surat 394340",
+    "fromCity": "Madhi",
+    "fromPincode": "394340",
+    "fromPhoneNumber": "9727784466",
+    "toContactName": "Sagar Khapare",
+    "toAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "toCity": "Mumbai",
+    "toPincode": "400078",
+    "toPhoneNumber": "8425049940",
+    "material": "Reverse - Faulty Monitor",
+    "courierPartner": "Delhivery",
+    "boxes": "2",
+    "serviceMode": "Express",
+    "zone": "West",
+    "odaLocation": "ODA",
+    "eta": "08 Oct 2026",
+    "remarks": "05 Oct - Mumbai_Bhandup_D - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Sagar Khapare - 8425049940",
+    "origin": "Madhi (394340)",
+    "destination": "Mumbai (400078)",
+    "route": "Madhi (394340) → Mumbai (400078)",
+    "currentLocation": "Mumbai_Bhandup_D",
+    "lastUpdated": "05 Oct",
+    "bookingDate": "01-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "01-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Madhi (394340)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "01-10-2026",
+        "title": "Carrier Handover",
+        "location": "Delhivery (Madhi (394340))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Mumbai_Bhandup_D"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05 Oct",
+        "title": "Delivery Completed",
+        "location": "Mumbai (400078)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.416Z",
+    "isSample": false
+  },
+  "CRN0110202601": {
+    "awb": "CRN0110202601",
+    "aliases": [
+      "CRN0110202601"
+    ],
+    "parcelPickedUpDate": "01-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Shilpa Borde",
+    "toAddress": "HDFC BANK Ltd, 1st Floor, Sandoz House, Shivsagar Estate, Dr. Anni Besant Road, Worli Mumbai, 400018",
+    "toCity": "Mumbai",
+    "toPincode": "400018",
+    "toPhoneNumber": "9320055939",
+    "material": "Document",
+    "courierPartner": "MANAD LG",
+    "boxes": "1",
+    "serviceMode": "Same Day Delivery",
+    "zone": "West",
+    "odaLocation": "Standard",
+    "eta": "01 Oct 2026",
+    "remarks": "01 Oct - Mumbai - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Delivered under confirmation with Ganesh T",
+    "origin": "Mumbai (400078)",
+    "destination": "Mumbai (400018)",
+    "route": "Mumbai (400078) → Mumbai (400018)",
+    "currentLocation": "Mumbai",
+    "lastUpdated": "01 Oct",
+    "bookingDate": "01-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "01-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "01-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "01 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Mumbai"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "01 Oct",
+        "title": "Delivery Completed",
+        "location": "Mumbai (400018)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.417Z",
+    "isSample": false
+  },
+  "CRN0110202602": {
+    "awb": "CRN0110202602",
+    "aliases": [
+      "CRN0110202602"
+    ],
+    "parcelPickedUpDate": "01-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Gala No 33,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Sanket Technical",
+    "toAddress": "NUWAMA GROUP Nuvama Wealth and Investment Limited Rohit Chambers, 4th Floor, Unit No 33., Janmabhoomi Marg, Fort, Mumbai, Maharashtra 400001",
+    "toCity": "Mumbai",
+    "toPincode": "400001",
+    "toPhoneNumber": "9356819499",
+    "material": "4 CHANNEL DVR (CP PLUS) - 01 (ME) & 2 TB HDD SEAGATE - 01 (ME)",
+    "courierPartner": "MANAD LG",
+    "boxes": "1",
+    "serviceMode": "Same Day Delivery",
+    "zone": "West",
+    "odaLocation": "Standard",
+    "eta": "01 Oct 2026",
+    "remarks": "01 Oct - Mumbai - RTO Delivered",
+    "currentStatus": "RTO - Delivered",
+    "custodyConfirmedBy": "Delivered under confirmation with Ganesh T",
+    "origin": "Mumbai (400078)",
+    "destination": "Mumbai (400001)",
+    "route": "Mumbai (400078) → Mumbai (400001)",
+    "currentLocation": "Mumbai",
+    "lastUpdated": "01 Oct",
+    "bookingDate": "01-10-2026",
+    "statusTone": "warning",
+    "statusIcon": "assignment_return",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "01-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "01-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "01 Oct",
+        "title": "Return Transit",
+        "location": "Mumbai"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "01 Oct",
+        "title": "RTO - Delivered",
+        "location": "Mumbai"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.417Z",
+    "isSample": false
+  },
+  "1.02668E+13": {
+    "awb": "1.02668E+13",
+    "aliases": [
+      "1.02668E+13"
+    ],
+    "parcelPickedUpDate": "07-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Pushpendra Pastor",
+    "toAddress": "Branch Code -2070// Hdfc Bank Ltd , Building No 09, Pariwar Complex, Jhansi Road, Lalitpur, Uttar Pradesh 284403",
+    "toCity": "Lalitpur",
+    "toPincode": "284403",
+    "toPhoneNumber": "7317205390",
+    "material": "VI DATA SIM - 01",
+    "courierPartner": "Delhivery",
+    "boxes": "1",
+    "serviceMode": "Express",
+    "zone": "North 2",
+    "odaLocation": "ODA",
+    "eta": "12 Oct 2026",
+    "remarks": "14 Oct - Lalitpur_Govindnagar_D - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Pushpendra Pastor - 7317205390",
+    "origin": "Mumbai (400078)",
+    "destination": "Lalitpur (284403)",
+    "route": "Mumbai (400078) → Lalitpur (284403)",
+    "currentLocation": "Lalitpur_Govindnagar_D",
+    "lastUpdated": "14 Oct",
+    "bookingDate": "07-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07-10-2026",
+        "title": "Carrier Handover",
+        "location": "Delhivery (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "14 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Lalitpur_Govindnagar_D"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "14 Oct",
+        "title": "Delivery Completed",
+        "location": "Lalitpur (284403)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.420Z",
+    "isSample": false
+  },
+  "CRN0310202601": {
+    "awb": "CRN0310202601",
+    "aliases": [
+      "CRN0310202601"
+    ],
+    "parcelPickedUpDate": "03-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Johny D Mello",
+    "toAddress": "HDFC BANK LTD, Branch Code -1452 // Unicorn Building, 175/3, C.G. Road, Opp.To Natraj Lawns, Near Basant Cinema, Chembur, Mumbai, Maharashtra",
+    "toCity": "Mumbai",
+    "toPincode": "NA",
+    "toPhoneNumber": "9619519382",
+    "material": "PIR (BMS)-2,SMOKE DETECTOR- 2(BMS),MAGNETIC- 2(BMS),SHUTTER- 1 (ME),PANIC SWITCH- 1 (ME),MIC- 1 (ME),4 CORE -100 MTR(ME),MONITOR- 1 (HI-FOCUS)(ME)",
+    "courierPartner": "MANAD LG",
+    "boxes": "2",
+    "serviceMode": "Same Day Delivery",
+    "zone": "west",
+    "odaLocation": "Standard",
+    "eta": "03 Oct 2026",
+    "remarks": "03 Oct - Mumbai - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Delivered under confirmation with Ganesh T",
+    "origin": "Mumbai (400078)",
+    "destination": "Mumbai",
+    "route": "Mumbai (400078) → Mumbai",
+    "currentLocation": "Mumbai",
+    "lastUpdated": "03 Oct",
+    "bookingDate": "03-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Mumbai"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03 Oct",
+        "title": "Delivery Completed",
+        "location": "Mumbai"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.418Z",
+    "isSample": false
+  },
+  "CRN0310202602": {
+    "awb": "CRN0310202602",
+    "aliases": [
+      "CRN0310202602"
+    ],
+    "parcelPickedUpDate": "03-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Rohitkumar Vishwakarma",
+    "toAddress": "HDFC BANK LTD, Branch Code -667 // Thakur House, Akurli Road, Ashok Nagar, Kandivli-East, Mumbai, Maharashtra",
+    "toCity": "Mumbai",
+    "toPincode": "NA",
+    "toPhoneNumber": "8767554495",
+    "material": "YAGI AANTENNA- 1(ME) & 3+1 CABLE- 15 MTR (ME)",
+    "courierPartner": "MANAD LG",
+    "boxes": "1",
+    "serviceMode": "Same Day Delivery",
+    "zone": "west",
+    "odaLocation": "Standard",
+    "eta": "03 Oct 2026",
+    "remarks": "03 Oct - Mumbai - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Delivered under confirmation with Ganesh T",
+    "origin": "Mumbai (400078)",
+    "destination": "Mumbai",
+    "route": "Mumbai (400078) → Mumbai",
+    "currentLocation": "Mumbai",
+    "lastUpdated": "03 Oct",
+    "bookingDate": "03-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Mumbai"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03 Oct",
+        "title": "Delivery Completed",
+        "location": "Mumbai"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.418Z",
+    "isSample": false
+  },
+  "CRN0310202603": {
+    "awb": "CRN0310202603",
+    "aliases": [
+      "CRN0310202603"
+    ],
+    "parcelPickedUpDate": "03-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Sagar Khapare",
+    "toAddress": "TJSB BANK // Plot No. D-7/1, Road No. 33,Wagle Industrial Estate, Thane - 400 604",
+    "toCity": "Thane",
+    "toPincode": "400604",
+    "toPhoneNumber": "8425049940",
+    "material": "E survelliance Material",
+    "courierPartner": "MANAD LG",
+    "boxes": "6",
+    "serviceMode": "Express",
+    "zone": "West",
+    "odaLocation": "Standard",
+    "eta": "03 Oct 2026",
+    "remarks": "03 Oct - Thane - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Delivered under confirmation with Sagar K",
+    "origin": "Mumbai (400078)",
+    "destination": "Thane (400604)",
+    "route": "Mumbai (400078) → Thane (400604)",
+    "currentLocation": "Thane",
+    "lastUpdated": "03 Oct",
+    "bookingDate": "03-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Thane"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03 Oct",
+        "title": "Delivery Completed",
+        "location": "Thane (400604)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.418Z",
+    "isSample": false
+  },
+  "CRN0310202604": {
+    "awb": "CRN0310202604",
+    "aliases": [
+      "CRN0310202604"
+    ],
+    "parcelPickedUpDate": "03-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Sagar Khapare",
+    "toAddress": "TJSB BANK // Shop No 11, 12, 13, Ground floor,Building no 9 (K-27) Highland Park,Dhokali, Thane - 400607",
+    "toCity": "Thane",
+    "toPincode": "400607",
+    "toPhoneNumber": "8425049940",
+    "material": "E survelliance Material",
+    "courierPartner": "MANAD LG",
+    "boxes": "6",
+    "serviceMode": "Express",
+    "zone": "West",
+    "odaLocation": "Standard",
+    "eta": "03 Oct 2026",
+    "remarks": "03 Oct - Thane - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Delivered under confirmation with Sagar K",
+    "origin": "Mumbai (400078)",
+    "destination": "Thane (400607)",
+    "route": "Mumbai (400078) → Thane (400607)",
+    "currentLocation": "Thane",
+    "lastUpdated": "03 Oct",
+    "bookingDate": "03-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Thane"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03 Oct",
+        "title": "Delivery Completed",
+        "location": "Thane (400607)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.418Z",
+    "isSample": false
+  },
+  "CRN0310202605": {
+    "awb": "CRN0310202605",
+    "aliases": [
+      "CRN0310202605"
+    ],
+    "parcelPickedUpDate": "03-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Sagar Khapare",
+    "toAddress": "TJSB BANK // Dattatray Maharaj Society, 20 Feet Road, Plot No.6,Sector - 8, Airoli, Navi Mumbai - 400 708",
+    "toCity": "Airoli",
+    "toPincode": "400607",
+    "toPhoneNumber": "8425049940",
+    "material": "E survelliance Material",
+    "courierPartner": "MANAD LG",
+    "boxes": "6",
+    "serviceMode": "Express",
+    "zone": "West",
+    "odaLocation": "Standard",
+    "eta": "03 Oct 2026",
+    "remarks": "03 Oct - Thane - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Delivered under confirmation with Ganesh T",
+    "origin": "Mumbai (400078)",
+    "destination": "Airoli (400607)",
+    "route": "Mumbai (400078) → Airoli (400607)",
+    "currentLocation": "Thane",
+    "lastUpdated": "03 Oct",
+    "bookingDate": "03-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Thane"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "03 Oct",
+        "title": "Delivery Completed",
+        "location": "Airoli (400607)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.418Z",
+    "isSample": false
+  },
+  "4.39866E+13": {
+    "awb": "4.39866E+13",
+    "aliases": [
+      "4.39866E+13"
+    ],
+    "parcelPickedUpDate": "05-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Vishnu Dhuri",
+    "toAddress": "HDFC Bank Ltd,Liberty Garden,Unit NO 4, 5 & 6A GRD Floor,Unit NO 6B 1st Floor, Infinity Elements,Mamlatdarwadi Main Road,Malad (w)MUMBAI - 400064",
+    "toCity": "Mumbai",
+    "toPincode": "400064",
+    "toPhoneNumber": "7972204130",
+    "material": "Pen drive",
+    "courierPartner": "Delhivery",
+    "boxes": "1",
+    "serviceMode": "Express",
+    "zone": "west",
+    "odaLocation": "Standard",
+    "eta": "07 Oct 2026",
+    "remarks": "06 Oct - Mumbai_MaladIndstrEst_D - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Vishnu Dhuri - 7972204130",
+    "origin": "Mumbai (400078)",
+    "destination": "Mumbai (400064)",
+    "route": "Mumbai (400078) → Mumbai (400064)",
+    "currentLocation": "Mumbai_MaladIndstrEst_D",
+    "lastUpdated": "06 Oct",
+    "bookingDate": "05-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05-10-2026",
+        "title": "Carrier Handover",
+        "location": "Delhivery (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Mumbai_MaladIndstrEst_D"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06 Oct",
+        "title": "Delivery Completed",
+        "location": "Mumbai (400064)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.418Z",
+    "isSample": false
+  },
+  "CRN0510202601": {
+    "awb": "CRN0510202601",
+    "aliases": [
+      "CRN0510202601"
+    ],
+    "parcelPickedUpDate": "05-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "DEEPAK",
+    "toAddress": "TJSB BANK // Shop No 11, 12, 13, Ground floor,Building no 9 (K-27) Highland Park,Dhokali, Thane - 400607",
+    "toCity": "Thane",
+    "toPincode": "400607",
+    "toPhoneNumber": "9029287148",
+    "material": "4 CORE WIRE - 500 M (ME)",
+    "courierPartner": "MANAD LG",
+    "boxes": "1",
+    "serviceMode": "Same Day Delivery",
+    "zone": "West",
+    "odaLocation": "Standard",
+    "eta": "05 Oct 2026",
+    "remarks": "05 Oct - Thane - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "DEEPAK - 9029287148",
+    "origin": "Mumbai (400078)",
+    "destination": "Thane (400607)",
+    "route": "Mumbai (400078) → Thane (400607)",
+    "currentLocation": "Thane",
+    "lastUpdated": "05 Oct",
+    "bookingDate": "05-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Thane"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05 Oct",
+        "title": "Delivery Completed",
+        "location": "Thane (400607)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.418Z",
+    "isSample": false
+  },
+  "CRN0510202602": {
+    "awb": "CRN0510202602",
+    "aliases": [
+      "CRN0510202602"
+    ],
+    "parcelPickedUpDate": "05-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Mustqeem Ahmed",
+    "toAddress": "HDFC BANK LTD., Branch code - 10303 // SHOP NO. 3 & 4, GRD. FLOOR, TIRUPATI HEIGHTS, PLOT NO. 32, SECTOR- 09, KOPARKHAIRANE, NAVI MUMBAI, DIST. THANE, MAHARASHTRA - 400709",
+    "toCity": "NAVI MUMBAI",
+    "toPincode": "400709",
+    "toPhoneNumber": "8451035822",
+    "material": "HDMI cable 30 meter - 01 (ME) & 8TB HDD - 01 (ME)",
+    "courierPartner": "MANAD LG",
+    "boxes": "1",
+    "serviceMode": "Same Day Delivery",
+    "zone": "west",
+    "odaLocation": "Standard",
+    "eta": "05 Oct 2026",
+    "remarks": "05 Oct - Navi Mumbai- Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Mustqeem Ahmed - 8451035822",
+    "origin": "Mumbai (400078)",
+    "destination": "NAVI MUMBAI (400709)",
+    "route": "Mumbai (400078) → NAVI MUMBAI (400709)",
+    "currentLocation": "Navi Mumbai- Delivered",
+    "lastUpdated": "05 Oct",
+    "bookingDate": "05-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Navi Mumbai- Delivered"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05 Oct",
+        "title": "Delivery Completed",
+        "location": "NAVI MUMBAI (400709)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.418Z",
+    "isSample": false
+  },
+  "CRN0510202603": {
+    "awb": "CRN0510202603",
+    "aliases": [
+      "CRN0510202603"
+    ],
+    "parcelPickedUpDate": "05-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Bendre Amruta Mandar",
+    "toAddress": "JKSBL Bank//Shop no.11, Ground floor, Shiv Heights, Ambedkar Chowk, Near Thane Railway Station, Thane-400601",
+    "toCity": "Thane - Mumbai",
+    "toPincode": "400601",
+    "toPhoneNumber": "9702282294",
+    "material": "3+1 wire - 45 M (ME)",
+    "courierPartner": "MANAD LG",
+    "boxes": "1",
+    "serviceMode": "Same Day Delivery",
+    "zone": "west",
+    "odaLocation": "Standard",
+    "eta": "05 Oct 2026",
+    "remarks": "05 Oct - Thane - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Bendre Amruta Mandar - 9702282294",
+    "origin": "Mumbai (400078)",
+    "destination": "Thane - Mumbai (400601)",
+    "route": "Mumbai (400078) → Thane - Mumbai (400601)",
+    "currentLocation": "Thane",
+    "lastUpdated": "05 Oct",
+    "bookingDate": "05-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Thane"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05 Oct",
+        "title": "Delivery Completed",
+        "location": "Thane - Mumbai (400601)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.418Z",
+    "isSample": false
+  },
+  "CRN0510202604": {
+    "awb": "CRN0510202604",
+    "aliases": [
+      "CRN0510202604"
+    ],
+    "parcelPickedUpDate": "05-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Parab Sudhakar G.",
+    "toAddress": "JKSBL Bank//664.C/1-1, Ground Floor, Bmc Colony, Parksite, Vikhroli(W), Mumbai - 400 079",
+    "toCity": "Mumbai",
+    "toPincode": "400079",
+    "toPhoneNumber": "9819945586",
+    "material": "4 CORE WIRE - 40 M (ME)",
+    "courierPartner": "MANAD LG",
+    "boxes": "1",
+    "serviceMode": "Same Day Delivery",
+    "zone": "west",
+    "odaLocation": "Standard",
+    "eta": "05 Oct 2026",
+    "remarks": "05 Oct - Mumbai - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Parab Sudhakar G. - 9819945586",
+    "origin": "Mumbai (400078)",
+    "destination": "Mumbai (400079)",
+    "route": "Mumbai (400078) → Mumbai (400079)",
+    "currentLocation": "Mumbai",
+    "lastUpdated": "05 Oct",
+    "bookingDate": "05-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Mumbai"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05 Oct",
+        "title": "Delivery Completed",
+        "location": "Mumbai (400079)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.418Z",
+    "isSample": false
+  },
+  "CRN0510202605": {
+    "awb": "CRN0510202605",
+    "aliases": [
+      "CRN0510202605"
+    ],
+    "parcelPickedUpDate": "05-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Gala No 33,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Vikashchandra Shukla",
+    "toAddress": "HDFC BANK LTD,Branch Code -1808 // Shop No.1, 2, 3, 4 And 5, Shree Ram Sankul, Achole Road, Nalasopara East, Mumbai, Maharashtra",
+    "toCity": "Nalasopara",
+    "toPincode": "401209",
+    "toPhoneNumber": "9623118496",
+    "material": "90 M - 3+ 1 wire (ME),1 - HI-FOCUS Monitor (ME),1 - Hooter (ME),70M - 4 core wire (ME),2 - Magnetic sensor (ME),1 - Mic required (ME),1- 16 PORT CAMERA SMPS (ME)",
+    "courierPartner": "MANAD LG",
+    "boxes": "3",
+    "serviceMode": "Same Day Delivery",
+    "zone": "West",
+    "odaLocation": "Standard",
+    "eta": "05 Oct 2026",
+    "remarks": "05 Oct - Nalasopara - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Vikashchandra Shukla - 9623118496",
+    "origin": "Mumbai (400078)",
+    "destination": "Nalasopara (401209)",
+    "route": "Mumbai (400078) → Nalasopara (401209)",
+    "currentLocation": "Nalasopara",
+    "lastUpdated": "05 Oct",
+    "bookingDate": "05-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Nalasopara"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "05 Oct",
+        "title": "Delivery Completed",
+        "location": "Nalasopara (401209)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.418Z",
+    "isSample": false
+  },
+  "D90305099858": {
+    "awb": "D90305099858",
+    "aliases": [
+      "D90305099858"
+    ],
+    "parcelPickedUpDate": "06-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8591936856",
+    "toContactName": "Seema Jaiswal",
+    "toAddress": "HDFC BANK LTD.,Branch Code - 2445 // Ground Floor Plot No 1 D/8 Bp Nit Faridabad, Haryana, Pin-121001",
+    "toCity": "Faridabad",
+    "toPincode": "121001",
+    "toPhoneNumber": "9599500187",
+    "material": "8 Port POE Switch - 1 (me)",
+    "courierPartner": "MOVIN",
+    "boxes": "1",
+    "serviceMode": "AIR - PRIORITY",
+    "zone": "North 1",
+    "odaLocation": "Standard",
+    "eta": "08 Oct 2026",
+    "remarks": "08 Oct - Bilaspur Centre | GURUGRAM - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Seema Jaiswal - 9599500187",
+    "origin": "Mumbai (400078)",
+    "destination": "Faridabad (121001)",
+    "route": "Mumbai (400078) → Faridabad (121001)",
+    "currentLocation": "Bilaspur Centre | GURUGRAM",
+    "lastUpdated": "08 Oct",
+    "bookingDate": "06-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06-10-2026",
+        "title": "Carrier Handover",
+        "location": "MOVIN (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "08 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Bilaspur Centre | GURUGRAM"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "08 Oct",
+        "title": "Delivery Completed",
+        "location": "Faridabad (121001)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.419Z",
+    "isSample": false
+  },
+  "SF40517205288": {
+    "awb": "SF40517205288",
+    "aliases": [
+      "SF40517205288"
+    ],
+    "parcelPickedUpDate": "06-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Gala No 33,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Aarti Kasat",
+    "toAddress": "Hdfc Bank Ltd., Upper Grd. Floor, Gat No. 403, Plot No. 4473, Jain Sankul, Beed - Parli Road, Wadwani, Taluka - Wadwani, Dist. Beed, Maharashtra - 431144",
+    "toCity": "Wadwani",
+    "toPincode": "431144",
+    "toPhoneNumber": "9423602490",
+    "material": "2 MP IP Bullet Camera WITHOUT SD CARD (CP PLUS STQC) - 01 (ME),2 MP IP DOME Camera WITHOUT SD CARD (CP PLUS STQC) - 02 (ME),PATCH CORD - 02 (ME),RJ45 CONNECTOR- 04 (ME)",
+    "courierPartner": "Shadowfax",
+    "boxes": "1",
+    "serviceMode": "Express",
+    "zone": "west",
+    "odaLocation": "ODA",
+    "eta": "10 Oct 2026",
+    "remarks": "12 Oct - Majalgaon - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Amol Dahiphale - 9890712713",
+    "origin": "Mumbai (400078)",
+    "destination": "Wadwani (431144)",
+    "route": "Mumbai (400078) → Wadwani (431144)",
+    "currentLocation": "Majalgaon",
+    "lastUpdated": "12 Oct",
+    "bookingDate": "06-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06-10-2026",
+        "title": "Carrier Handover",
+        "location": "Shadowfax (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "12 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Majalgaon"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "12 Oct",
+        "title": "Delivery Completed",
+        "location": "Wadwani (431144)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.419Z",
+    "isSample": false
+  },
+  "SF42045670191": {
+    "awb": "SF42045670191",
+    "aliases": [
+      "SF42045670191"
+    ],
+    "parcelPickedUpDate": "06-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Gala No 33,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Abhishek K Kumar",
+    "toAddress": "HDFC BANK LTD.Branch Code -5218 //. Upper Ground Floor, Kashyap Complex, Opp. Muthoot Finance, Patthar Ki Masjid Road, Mahendru, Patna, Bihar,800006",
+    "toCity": "Patna",
+    "toPincode": "800006",
+    "toPhoneNumber": "9334488717",
+    "material": "Smart I keypad – 1nos (ME)",
+    "courierPartner": "Shadowfax",
+    "boxes": "1",
+    "serviceMode": "Express",
+    "zone": "East",
+    "odaLocation": "Standard",
+    "eta": "13 Oct 2026",
+    "remarks": "11 Oct - Patna PNBE_Rajendranagar_E - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Abhishek K Kumar - 9334488717",
+    "origin": "Mumbai (400078)",
+    "destination": "Patna (800006)",
+    "route": "Mumbai (400078) → Patna (800006)",
+    "currentLocation": "Patna PNBE_Rajendranagar_E",
+    "lastUpdated": "11 Oct",
+    "bookingDate": "06-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06-10-2026",
+        "title": "Carrier Handover",
+        "location": "Shadowfax (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "11 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Patna PNBE_Rajendranagar_E"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "11 Oct",
+        "title": "Delivery Completed",
+        "location": "Patna (800006)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.420Z",
+    "isSample": false
+  },
+  "SF40517205601": {
+    "awb": "SF40517205601",
+    "aliases": [
+      "SF40517205601"
+    ],
+    "parcelPickedUpDate": "06-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Shailesh Suresh Dongre",
+    "toAddress": "HDFC BANK LTD,Branch Code - 257 // RASIK PLAZA, JAY STAMBH SQUARE,MORSHI ROAD,AMRAVATI,MAHARASHTRA, 444601",
+    "toCity": "AMRAVATI",
+    "toPincode": "444601",
+    "toPhoneNumber": "9373309346",
+    "material": "Thermal sensor - 03 (ME),20 M VGA cable - 01 (ME),cat6 CABLE - 20 M (ME),MOUSE USB extender -1 (ME)",
+    "courierPartner": "Shadowfax",
+    "boxes": "1",
+    "serviceMode": "Express",
+    "zone": "west",
+    "odaLocation": "Standard",
+    "eta": "11 Oct 2026",
+    "remarks": "12 Oct - Amravati AMI_Amravati_TH facility - IN Transit",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Shailesh Suresh Dongre - 9373309346",
+    "origin": "Mumbai (400078)",
+    "destination": "AMRAVATI (444601)",
+    "route": "Mumbai (400078) → AMRAVATI (444601)",
+    "currentLocation": "Amravati AMI_Amravati_TH facility",
+    "lastUpdated": "12 Oct",
+    "bookingDate": "06-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06-10-2026",
+        "title": "Carrier Handover",
+        "location": "Shadowfax (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "12 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Amravati AMI_Amravati_TH facility"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "12 Oct",
+        "title": "Delivery Completed",
+        "location": "AMRAVATI (444601)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.420Z",
+    "isSample": false
+  },
+  "CRN0610202601": {
+    "awb": "CRN0610202601",
+    "aliases": [
+      "CRN0610202601"
+    ],
+    "parcelPickedUpDate": "06-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Gala No 33,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Anil",
+    "toAddress": "BSH, 2nd Floor, Arena House, Road No 18, Marol MIDC Industry Estate, Andheri East",
+    "toCity": "Mumbai",
+    "toPincode": "NA",
+    "toPhoneNumber": "9920206168",
+    "material": "ROUTER - 01 (ME) & YAGI ANTENNA - 01 (ME)",
+    "courierPartner": "MANAD LG",
+    "boxes": "1",
+    "serviceMode": "Same Day Delivery",
+    "zone": "West",
+    "odaLocation": "Standard",
+    "eta": "06 Oct 2026",
+    "remarks": "06 Oct - Mumbai - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Anil - 9920206168",
+    "origin": "Mumbai (400078)",
+    "destination": "Mumbai",
+    "route": "Mumbai (400078) → Mumbai",
+    "currentLocation": "Mumbai",
+    "lastUpdated": "06 Oct",
+    "bookingDate": "06-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Mumbai"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06 Oct",
+        "title": "Delivery Completed",
+        "location": "Mumbai"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.420Z",
+    "isSample": false
+  },
+  "CRN0610202602": {
+    "awb": "CRN0610202602",
+    "aliases": [
+      "CRN0610202602"
+    ],
+    "parcelPickedUpDate": "06-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Central Bill Desk AMC",
+    "toAddress": "HDFC BANK LTD,Administration Department, 8th Floor, I think Techno Campus Building, Alpha, Kanjurmarg, East,Contact - 022 30752210/2217",
+    "toCity": "Mumbai",
+    "toPincode": "400042",
+    "toPhoneNumber": "9619850033",
+    "material": "Document",
+    "courierPartner": "MANAD LG",
+    "boxes": "1",
+    "serviceMode": "Same Day Delivery",
+    "zone": "West",
+    "odaLocation": "Standard",
+    "eta": "06 Oct 2026",
+    "remarks": "06 Oct - Mumbai - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Delivered under confirmation with Ganesh T",
+    "origin": "Mumbai (400078)",
+    "destination": "Mumbai (400042)",
+    "route": "Mumbai (400078) → Mumbai (400042)",
+    "currentLocation": "Mumbai",
+    "lastUpdated": "06 Oct",
+    "bookingDate": "06-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Mumbai"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "06 Oct",
+        "title": "Delivery Completed",
+        "location": "Mumbai (400042)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.420Z",
+    "isSample": false
+  },
+  "CRN0710202601": {
+    "awb": "CRN0710202601",
+    "aliases": [
+      "CRN0710202601"
+    ],
+    "parcelPickedUpDate": "07-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Vishnu Pandey",
+    "toAddress": "HDFC BANK LTD,Branch Code - 815 // Shop No 1 & 2, Ground Floor, Sharda Square, Nr Kachharam Statue, U.M.C Road, Ulhasnagar - 421003",
+    "toCity": "Ulhasnagar",
+    "toPincode": "421003",
+    "toPhoneNumber": "9022039900",
+    "material": "SMPS 12V (SEC-OLD) - 01 (BMS)",
+    "courierPartner": "MANAD LG",
+    "boxes": "1",
+    "serviceMode": "Same Day Delivery",
+    "zone": "West",
+    "odaLocation": "Standard",
+    "eta": "07 Oct 2026",
+    "remarks": "07 Oct - Mumbai - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Delivered under confirmation with Ganesh T",
+    "origin": "Mumbai (400078)",
+    "destination": "Ulhasnagar (421003)",
+    "route": "Mumbai (400078) → Ulhasnagar (421003)",
+    "currentLocation": "Mumbai",
+    "lastUpdated": "07 Oct",
+    "bookingDate": "07-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Mumbai"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07 Oct",
+        "title": "Delivery Completed",
+        "location": "Ulhasnagar (421003)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.420Z",
+    "isSample": false
+  },
+  "CRN0710202602": {
+    "awb": "CRN0710202602",
+    "aliases": [
+      "CRN0710202602"
+    ],
+    "parcelPickedUpDate": "07-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Trunal CMS",
+    "toAddress": "HDFC BANK LTD - Branch Code - 1204 // UNIT 7, GROUND FLOOR, R SQUARE, NEAR CHAKALA METRO STATION, J.B.NAGAR, ANDHERI KURLA ROAD, ANDHERI,EAST, MUMBAI - 400059, MAHARASHTRA Landmark : Near Chakala Metro Station",
+    "toCity": "Andheri",
+    "toPincode": "400059",
+    "toPhoneNumber": "8169383363",
+    "material": "HI-FOCUS MONITOR- 1 (ME),MAGNETIC SENSOR - 04 (ME),SHUTTER SENSOR - 03 (ME),VIBRATION SENSOR - 01 (ME),THERMAL SENSOR - 01 (ME),4 CORE CABLE - 50 M (ME)",
+    "courierPartner": "MANAD LG",
+    "boxes": "1",
+    "serviceMode": "Same Day Delivery",
+    "zone": "West",
+    "odaLocation": "Standard",
+    "eta": "07 Oct 2026",
+    "remarks": "07 Oct - Mumbai - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Delivered under confirmation with Ganesh T",
+    "origin": "Mumbai (400078)",
+    "destination": "Andheri (400059)",
+    "route": "Mumbai (400078) → Andheri (400059)",
+    "currentLocation": "Mumbai",
+    "lastUpdated": "07 Oct",
+    "bookingDate": "07-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Mumbai"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07 Oct",
+        "title": "Delivery Completed",
+        "location": "Andheri (400059)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.420Z",
+    "isSample": false
+  },
+  "CRN0710202603": {
+    "awb": "CRN0710202603",
+    "aliases": [
+      "CRN0710202603"
+    ],
+    "parcelPickedUpDate": "07-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Shop No 217 & 218,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Deepak - 90292 87148",
+    "toAddress": "TJSB BANK // Plot No. D-7/1, Road No. 33,Wagle Industrial Estate, Thane - 400 604",
+    "toCity": "Thane",
+    "toPincode": "400604",
+    "toPhoneNumber": "9029287148",
+    "material": "PIR SENSOR- 06,STANDALONE ACCESS KEYPAD - 01 ,MAGENTIC SENSOR - 02",
+    "courierPartner": "MANAD LG",
+    "boxes": "1",
+    "serviceMode": "Same Day Delivery",
+    "zone": "West",
+    "odaLocation": "Standard",
+    "eta": "07 Oct 2026",
+    "remarks": "07 Oct - Mumbai - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Delivered under confirmation with Ganesh T",
+    "origin": "Mumbai (400078)",
+    "destination": "Thane (400604)",
+    "route": "Mumbai (400078) → Thane (400604)",
+    "currentLocation": "Mumbai",
+    "lastUpdated": "07 Oct",
+    "bookingDate": "07-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07-10-2026",
+        "title": "Carrier Handover",
+        "location": "MANAD LG (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Mumbai"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "07 Oct",
+        "title": "Delivery Completed",
+        "location": "Thane (400604)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.420Z",
+    "isSample": false
+  },
+  "SF42045670618": {
+    "awb": "SF42045670618",
+    "aliases": [
+      "SF42045670618"
+    ],
+    "parcelPickedUpDate": "09-10-2026",
+    "fromContactName": "Sagar Khapare",
+    "fromAddress": "Boparais Martial Security Pvt Ltd, Gala No 33,Bharat Industrial Estate, Near Asian Paints, LBS Marg, Bhandup West, 400078",
+    "fromCity": "Mumbai",
+    "fromPincode": "400078",
+    "fromPhoneNumber": "8425049940",
+    "toContactName": "Aarti Kasat",
+    "toAddress": "Hdfc Bank Ltd., Upper Grd. Floor, Gat No. 403, Plot No. 4473, Jain Sankul, Beed - Parli Road, Wadwani, Taluka - Wadwani, Dist. Beed, Maharashtra - 431144",
+    "toCity": "Wadwani",
+    "toPincode": "431144",
+    "toPhoneNumber": "9423602490",
+    "material": "2MP IP IR Bullet Camera with SD Card slot - 01 (ME)",
+    "courierPartner": "Delhivery",
+    "boxes": "1",
+    "serviceMode": "Express",
+    "zone": "west",
+    "odaLocation": "ODA",
+    "eta": "13 Oct 2026",
+    "remarks": "15 Oct - Majalgaon - Delivered",
+    "currentStatus": "Delivery Completed",
+    "custodyConfirmedBy": "Amol Dahiphale - 9890712713",
+    "origin": "Mumbai (400078)",
+    "destination": "Wadwani (431144)",
+    "route": "Mumbai (400078) → Wadwani (431144)",
+    "currentLocation": "Majalgaon",
+    "lastUpdated": "15 Oct",
+    "bookingDate": "09-10-2026",
+    "statusTone": "success",
+    "statusIcon": "task_alt",
+    "milestones": [
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "09-10-2026",
+        "title": "Parcel Picked Up",
+        "location": "Mumbai (400078)"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "09-10-2026",
+        "title": "Carrier Handover",
+        "location": "Delhivery (Mumbai (400078))"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "15 Oct",
+        "title": "Transit & Hub Scan",
+        "location": "Majalgaon"
+      },
+      {
+        "state": "completed",
+        "stateLabel": "Completed",
+        "timestamp": "15 Oct",
+        "title": "Delivery Completed",
+        "location": "Wadwani (431144)"
+      }
+    ],
+    "updatedAt": "2026-12-14T10:37:53.420Z",
+    "isSample": false
+  }
+}
