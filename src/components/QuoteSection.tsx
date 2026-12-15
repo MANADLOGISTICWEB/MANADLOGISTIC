@@ -8,6 +8,7 @@ import {
 import { saveLocalInquiry } from '../data/localStore';
 import { ShipmentType } from '../data/logisticsData';
 import { downloadManadQuotePdf } from '../data/quotePdfGenerator';
+import { isSupabaseConfigured, submitInquiryToSupabase } from '../lib/supabase';
 import {
   BoxSizeRow,
   calculateQuotationTariff,
@@ -313,41 +314,26 @@ export function QuoteSection({ selectedService, onServiceChange }: QuoteSectionP
     setSubmitting(true);
 
     try {
-      let referenceId = `MND-ENQ-${Math.floor(100000 + Math.random() * 900000)}`;
-      const nowIso = new Date().toISOString();
+      let referenceId: string;
+      let createdAt: string;
 
-      try {
-        const res = await fetch('/api/inquiries', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(validation.data),
-        });
-        const data = (await res.json()) as {
-          referenceId?: string;
-          error?: string;
-        };
-        if (!res.ok) {
-          throw new Error(data.error || 'Could not submit enquiry.');
-        }
-        if (data.referenceId) {
-          referenceId = data.referenceId;
-        }
-      } catch (apiErr) {
-        // If server validation returned a 4xx error, surface it to the user
-        if (apiErr instanceof Error && !/Failed to fetch|NetworkError/i.test(apiErr.message)) {
-          // Only rethrow explicit validation errors; network failures fall back to local backup
-          if (!/Unexpected token/i.test(apiErr.message)) {
-            throw apiErr;
-          }
-        }
+      if (isSupabaseConfigured) {
+        const result = await submitInquiryToSupabase(validation.data);
+        referenceId = result.referenceId;
+        createdAt = result.createdAt;
+      } else {
+        const bytes = new Uint32Array(1);
+        window.crypto.getRandomValues(bytes);
+        referenceId = `MND-ENQ-${100000 + (bytes[0] % 900000)}`;
+        createdAt = new Date().toISOString();
       }
 
       saveLocalInquiry({
         referenceId,
         ...validation.data,
         status: 'New',
-        createdAt: nowIso,
-        updatedAt: nowIso,
+        createdAt,
+        updatedAt: createdAt,
       });
 
       setSubmittedEnquiry({

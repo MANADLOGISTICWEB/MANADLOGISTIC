@@ -1,8 +1,12 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type {
-  ShipmentTrackingEntry,
-  TrackingMilestone,
-  TrackingStatusTone,
+import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js';
+import type { CustomerInquiry, InquiryStatus } from '../data/inquiryUtils';
+import type { ShipmentType } from '../data/logisticsData';
+import type { BoxSizeRow } from '../data/tariffEngine';
+import {
+  normalizeAwb,
+  type ShipmentTrackingEntry,
+  type TrackingMilestone,
+  type TrackingStatusTone,
 } from '../data/trackingUtils';
 
 const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim();
@@ -11,7 +15,7 @@ const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
 export const supabase: SupabaseClient | null =
   supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey) : null;
 
-export const isClientSupabaseConfigured = Boolean(supabase);
+export const isSupabaseConfigured = Boolean(supabase);
 
 export const PUBLIC_SHIPMENT_COLUMNS = [
   'awb',
@@ -83,6 +87,31 @@ export interface SupabaseShipmentRow {
   updated_at?: string | null;
 }
 
+export interface SupabaseInquiryRow {
+  reference_id: string;
+  name: string;
+  mobile: string;
+  email: string;
+  shipment_type: string;
+  pickup: string;
+  delivery: string;
+  weight?: string | null;
+  boxes?: string | null;
+  length_cm?: string | null;
+  breadth_cm?: string | null;
+  height_cm?: string | null;
+  dimensions_text?: string | null;
+  size_rows?: unknown;
+  volumetric_weight_kg?: number | null;
+  chargeable_weight_kg?: number | null;
+  estimated_cost_inr?: number | null;
+  material_details?: string | null;
+  message?: string | null;
+  status: string;
+  created_at: string;
+  updated_at: string;
+}
+
 export function mapSupabaseRowToEntry(row: SupabaseShipmentRow): ShipmentTrackingEntry {
   const tone: TrackingStatusTone =
     row.status_tone === 'success' || row.status_tone === 'warning' ? row.status_tone : 'primary';
@@ -129,31 +158,290 @@ export function mapSupabaseRowToEntry(row: SupabaseShipmentRow): ShipmentTrackin
   };
 }
 
+export function entryToSupabaseRow(entry: ShipmentTrackingEntry): SupabaseShipmentRow {
+  const cleanAwb = normalizeAwb(entry.awb);
+  const aliases =
+    Array.isArray(entry.aliases) && entry.aliases.length > 0
+      ? Array.from(new Set(entry.aliases.map((a) => normalizeAwb(a)).filter(Boolean)))
+      : [cleanAwb];
+
+  return {
+    awb: cleanAwb,
+    aliases,
+    parcel_picked_up_date: entry.parcelPickedUpDate || '',
+    from_contact_name: entry.fromContactName || '',
+    from_address: entry.fromAddress || '',
+    from_city: entry.fromCity || '',
+    from_pincode: entry.fromPincode || '',
+    from_phone_number: entry.fromPhoneNumber || '',
+    to_contact_name: entry.toContactName || '',
+    to_address: entry.toAddress || '',
+    to_city: entry.toCity || '',
+    to_pincode: entry.toPincode || '',
+    to_phone_number: entry.toPhoneNumber || '',
+    material: entry.material || '',
+    courier_partner: entry.courierPartner || 'MANAD LG',
+    boxes: entry.boxes || '1',
+    service_mode: entry.serviceMode || 'Express',
+    zone: entry.zone || 'West',
+    oda_location: entry.odaLocation || 'Standard',
+    eta: entry.eta || 'In Progress',
+    remarks: entry.remarks || '',
+    current_status: entry.currentStatus || 'Booked',
+    custody_confirmed_by: entry.custodyConfirmedBy || '',
+    origin: entry.origin || '',
+    destination: entry.destination || '',
+    route: entry.route || '',
+    current_location: entry.currentLocation || '',
+    last_updated: entry.lastUpdated || '',
+    booking_date: entry.bookingDate || '',
+    status_tone: entry.statusTone || 'primary',
+    status_icon: entry.statusIcon || 'local_shipping',
+    milestones: Array.isArray(entry.milestones) ? entry.milestones : [],
+    updated_at: entry.updatedAt || new Date().toISOString(),
+  };
+}
+
+function mapSupabaseRowToInquiry(row: SupabaseInquiryRow): CustomerInquiry {
+  const validType: ShipmentType =
+    row.shipment_type === 'Document' ||
+    row.shipment_type === 'Parcel' ||
+    row.shipment_type === 'Cargo' ||
+    row.shipment_type === 'International'
+      ? row.shipment_type
+      : 'Parcel';
+
+  const validStatus: InquiryStatus =
+    row.status === 'New' ||
+    row.status === 'Quoted' ||
+    row.status === 'Booked' ||
+    row.status === 'Closed'
+      ? row.status
+      : 'New';
+
+  return {
+    referenceId: row.reference_id,
+    name: row.name,
+    mobile: row.mobile,
+    email: row.email,
+    shipmentType: validType,
+    pickup: row.pickup,
+    delivery: row.delivery,
+    weight: row.weight || '',
+    boxes: row.boxes || '1',
+    lengthCm: row.length_cm || '',
+    breadthCm: row.breadth_cm || '',
+    heightCm: row.height_cm || '',
+    dimensionsText: row.dimensions_text || '',
+    sizeRows: Array.isArray(row.size_rows) ? (row.size_rows as BoxSizeRow[]) : undefined,
+    volumetricWeightKg:
+      typeof row.volumetric_weight_kg === 'number' ? row.volumetric_weight_kg : undefined,
+    chargeableWeightKg:
+      typeof row.chargeable_weight_kg === 'number' ? row.chargeable_weight_kg : undefined,
+    estimatedCostInr:
+      typeof row.estimated_cost_inr === 'number' ? row.estimated_cost_inr : undefined,
+    materialDetails: row.material_details || undefined,
+    message: row.message || '',
+    status: validStatus,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
 export async function lookupPublicShipmentInSupabase(
   cleanAwb: string
 ): Promise<ShipmentTrackingEntry | null> {
   if (!supabase) return null;
 
-  const { data: exactRow, error: exactErr } = await supabase
-    .from('shipments')
-    .select(PUBLIC_SHIPMENT_COLUMNS)
-    .eq('awb', cleanAwb)
-    .maybeSingle();
+  // Prefer the PII-free public view first; fall back to shipments table if view is absent
+  for (const relation of ['shipments_public', 'shipments'] as const) {
+    const { data: exactRow, error: exactErr } = await supabase
+      .from(relation)
+      .select(PUBLIC_SHIPMENT_COLUMNS)
+      .eq('awb', cleanAwb)
+      .maybeSingle();
 
-  if (!exactErr && exactRow) {
-    return mapSupabaseRowToEntry(exactRow as unknown as SupabaseShipmentRow);
-  }
+    if (!exactErr && exactRow) {
+      return mapSupabaseRowToEntry(exactRow as unknown as SupabaseShipmentRow);
+    }
 
-  const { data: aliasRow, error: aliasErr } = await supabase
-    .from('shipments')
-    .select(PUBLIC_SHIPMENT_COLUMNS)
-    .contains('aliases', [cleanAwb])
-    .limit(1)
-    .maybeSingle();
+    const { data: aliasRow, error: aliasErr } = await supabase
+      .from(relation)
+      .select(PUBLIC_SHIPMENT_COLUMNS)
+      .contains('aliases', [cleanAwb])
+      .limit(1)
+      .maybeSingle();
 
-  if (!aliasErr && aliasRow) {
-    return mapSupabaseRowToEntry(aliasRow as unknown as SupabaseShipmentRow);
+    if (!aliasErr && aliasRow) {
+      return mapSupabaseRowToEntry(aliasRow as unknown as SupabaseShipmentRow);
+    }
+
+    // If relation succeeded (table/view exists) and just had no row, no need to retry
+    if (!exactErr && !aliasErr) {
+      return null;
+    }
   }
 
   return null;
+}
+
+export async function getStaffSession(): Promise<Session | null> {
+  if (!supabase) return null;
+  const { data } = await supabase.auth.getSession();
+  return data.session;
+}
+
+export async function signInStaffWithSupabase(email: string, password: string): Promise<Session> {
+  if (!supabase) {
+    throw new Error('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
+  }
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error || !data.session) {
+    throw new Error(error?.message || 'Invalid staff email or password.');
+  }
+  return data.session;
+}
+
+export async function signOutStaffFromSupabase(): Promise<void> {
+  if (!supabase) return;
+  await supabase.auth.signOut();
+}
+
+export async function listShipmentsFromSupabase(): Promise<ShipmentTrackingEntry[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from('shipments')
+    .select('*')
+    .order('updated_at', { ascending: false })
+    .limit(500);
+
+  if (error) {
+    throw new Error(`Could not load shipments from Supabase: ${error.message}`);
+  }
+  return (data || []).map((row) => mapSupabaseRowToEntry(row as unknown as SupabaseShipmentRow));
+}
+
+export async function upsertShipmentsToSupabase(
+  entries: ShipmentTrackingEntry[]
+): Promise<{ uploadedCount: number; totalRecords: number }> {
+  if (!supabase) {
+    throw new Error('Supabase is not configured.');
+  }
+  const deduped = new Map<string, SupabaseShipmentRow>();
+  for (const item of entries) {
+    const row = entryToSupabaseRow(item);
+    if (row.awb) {
+      deduped.set(row.awb, row);
+    }
+  }
+  const rows = Array.from(deduped.values());
+
+  for (let i = 0; i < rows.length; i += 250) {
+    const chunk = rows.slice(i, i + 250);
+    const { error } = await supabase.from('shipments').upsert(chunk, { onConflict: 'awb' });
+    if (error) {
+      throw new Error(`Supabase upload failed: ${error.message}`);
+    }
+  }
+
+  const { count } = await supabase
+    .from('shipments')
+    .select('awb', { count: 'exact', head: true });
+
+  return {
+    uploadedCount: rows.length,
+    totalRecords: count ?? rows.length,
+  };
+}
+
+export async function deleteShipmentFromSupabase(awb: string): Promise<void> {
+  if (!supabase) return;
+  const clean = normalizeAwb(awb);
+  const { error } = await supabase.from('shipments').delete().eq('awb', clean);
+  if (error) {
+    throw new Error(`Could not delete AWB from Supabase: ${error.message}`);
+  }
+}
+
+export async function submitInquiryToSupabase(
+  payload: Omit<CustomerInquiry, 'referenceId' | 'status' | 'createdAt' | 'updatedAt'>
+): Promise<{ referenceId: string; createdAt: string }> {
+  if (!supabase) {
+    throw new Error('Supabase is not configured.');
+  }
+
+  const bytes = new Uint32Array(1);
+  window.crypto.getRandomValues(bytes);
+  const suffix = 100000 + (bytes[0] % 900000);
+  const referenceId = `MND-ENQ-${suffix}`;
+  const nowIso = new Date().toISOString();
+
+  const row: SupabaseInquiryRow = {
+    reference_id: referenceId,
+    name: payload.name,
+    mobile: payload.mobile,
+    email: payload.email,
+    shipment_type: payload.shipmentType,
+    pickup: payload.pickup,
+    delivery: payload.delivery,
+    weight: payload.weight || '',
+    boxes: payload.boxes || '1',
+    length_cm: payload.lengthCm || '',
+    breadth_cm: payload.breadthCm || '',
+    height_cm: payload.heightCm || '',
+    dimensions_text: payload.dimensionsText || '',
+    size_rows: payload.sizeRows || [],
+    volumetric_weight_kg: payload.volumetricWeightKg ?? 0,
+    chargeable_weight_kg: payload.chargeableWeightKg ?? 0,
+    estimated_cost_inr: payload.estimatedCostInr ?? 0,
+    material_details: payload.materialDetails || '',
+    message: payload.message || '',
+    status: 'New',
+    created_at: nowIso,
+    updated_at: nowIso,
+  };
+
+  const { error } = await supabase.from('inquiries').insert(row);
+  if (error) {
+    throw new Error(`Could not submit enquiry to Supabase: ${error.message}`);
+  }
+
+  return { referenceId, createdAt: nowIso };
+}
+
+export async function listInquiriesFromSupabase(): Promise<CustomerInquiry[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from('inquiries')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(300);
+
+  if (error) {
+    throw new Error(`Could not load customer inquiries from Supabase: ${error.message}`);
+  }
+  return (data || []).map((row) => mapSupabaseRowToInquiry(row as unknown as SupabaseInquiryRow));
+}
+
+export async function updateInquiryStatusInSupabase(
+  referenceId: string,
+  status: InquiryStatus
+): Promise<void> {
+  if (!supabase) return;
+  const { error } = await supabase
+    .from('inquiries')
+    .update({ status, updated_at: new Date().toISOString() })
+    .eq('reference_id', referenceId);
+
+  if (error) {
+    throw new Error(`Could not update inquiry status: ${error.message}`);
+  }
+}
+
+export async function deleteInquiryFromSupabase(referenceId: string): Promise<void> {
+  if (!supabase) return;
+  const { error } = await supabase.from('inquiries').delete().eq('reference_id', referenceId);
+  if (error) {
+    throw new Error(`Could not delete inquiry: ${error.message}`);
+  }
 }

@@ -36,11 +36,6 @@ export function TrackingSection() {
   const [searching, setSearching] = useState(false);
 
   const [portalOpen, setPortalOpen] = useState(false);
-  const [staffAuthToken, setStaffAuthToken] = useState<string | null>(null);
-
-  const handleAuthTokenChange = useCallback((token: string | null) => {
-    setStaffAuthToken(token);
-  }, []);
 
   const lookupShipment = useCallback(async (rawAwb: string) => {
     const clean = normalizeAwb(rawAwb);
@@ -54,15 +49,6 @@ export function TrackingSection() {
     setSearching(true);
 
     try {
-      const res = await fetch(`/api/tracking?awb=${encodeURIComponent(clean)}`);
-      if (res.ok) {
-        const data = (await res.json()) as { found: boolean; record?: ShipmentTrackingEntry };
-        if (data.found && data.record) {
-          setActiveRecord(data.record);
-          return;
-        }
-      }
-
       const supabaseMatch = await lookupPublicShipmentInSupabase(clean);
       if (supabaseMatch) {
         setActiveRecord(supabaseMatch);
@@ -96,11 +82,6 @@ export function TrackingSection() {
         );
       }
     } catch {
-      const supabaseMatch = await lookupPublicShipmentInSupabase(clean).catch(() => null);
-      if (supabaseMatch) {
-        setActiveRecord(supabaseMatch);
-        return;
-      }
       const localMatch = lookupLocalTracking(clean);
       if (localMatch) {
         setActiveRecord(localMatch);
@@ -442,13 +423,7 @@ export function TrackingSection() {
             </div>
           )}
 
-          {portalOpen && (
-            <DispatchUploadPortal
-              authToken={staffAuthToken}
-              onAuthTokenChange={handleAuthTokenChange}
-              onPreviewAwb={handlePreviewFromPortal}
-            />
-          )}
+          {portalOpen && <DispatchUploadPortal onPreviewAwb={handlePreviewFromPortal} />}
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import type { Session } from '@supabase/supabase-js';
 import { ChangeEvent, FormEvent, useCallback, useEffect, useState } from 'react';
 import { readSheet } from 'read-excel-file/browser';
 import {
@@ -24,10 +25,21 @@ import {
   parseTrackingTableRows,
   ShipmentTrackingEntry,
 } from '../data/trackingUtils';
+import {
+  deleteInquiryFromSupabase,
+  deleteShipmentFromSupabase,
+  getStaffSession,
+  isSupabaseConfigured,
+  listInquiriesFromSupabase,
+  listShipmentsFromSupabase,
+  signInStaffWithSupabase,
+  signOutStaffFromSupabase,
+  supabase,
+  updateInquiryStatusInSupabase,
+  upsertShipmentsToSupabase,
+} from '../lib/supabase';
 
 interface DispatchUploadPortalProps {
-  authToken: string | null;
-  onAuthTokenChange: (token: string | null) => void;
   onPreviewAwb: (awb: string) => void;
 }
 
@@ -64,14 +76,13 @@ function triggerCsvDownload(filename: string, content: string): void {
   URL.revokeObjectURL(url);
 }
 
-export function DispatchUploadPortal({
-  authToken,
-  onAuthTokenChange,
-  onPreviewAwb,
-}: DispatchUploadPortalProps) {
-  const [authMode, setAuthMode] = useState<'loading' | 'unclaimed' | 'claimed' | 'env'>('loading');
-  const [storageMode, setStorageMode] = useState<'supabase' | 'local'>('local');
-  const [passcodeInput, setPasscodeInput] = useState('');
+export function DispatchUploadPortal({ onPreviewAwb }: DispatchUploadPortalProps) {
+  const [session, setSession] = useState<Session | null>(null);
+  const [authChecked, setAuthChecked] = useState(!isSupabaseConfigured);
+  const [localPreviewActive, setLocalPreviewActive] = useState(false);
+
+  const [staffEmail, setStaffEmail] = useState('');
+  const [staffPassword, setStaffPassword] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
 
@@ -122,144 +133,131 @@ export function DispatchUploadPortal({
   const [formCustody, setFormCustody] = useState('');
   const [singleFormMsg, setSingleFormMsg] = useState<string | null>(null);
 
-  const checkAuthStatus = useCallback(async () => {
-    try {
-      const res = await fetch('/api/tracking/admin/status', {
-        headers: authToken ? { Authorization: `Bearer ${authToken}` } : {},
-      });
-      if (!res.ok) throw new Error('Status unavailable');
-      const data = (await res.json()) as {
-        authMode: 'unclaimed' | 'claimed' | 'env';
-        authenticated: boolean;
-        storageMode?: 'supabase' | 'local';
-      };
-      setAuthMode(data.authMode);
-      if (data.storageMode) {
-        setStorageMode(data.storageMode);
-      }
-      if (authToken && !data.authenticated) {
-        onAuthTokenChange(null);
-      }
-    } catch {
-      setAuthMode('claimed');
+  const isPortalUnlocked = isSupabaseConfigured ? Boolean(session) : localPreviewActive;
+
+  useEffect(() => {
+    if (!supabase) {
+      setAuthChecked(true);
+      return;
     }
-  }, [authToken, onAuthTokenChange]);
+
+    let mounted = true;
+    void getStaffSession().then((activeSession) => {
+      if (mounted) {
+        setSession(activeSession);
+        setAuthChecked(true);
+      }
+    });
+
+    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (mounted) {
+        setSession(nextSession);
+        setAuthChecked(true);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      data.subscription.unsubscribe();
+    };
+  }, []);
 
   const fetchAdminList = useCallback(async () => {
-    if (!authToken) return;
+    if (!isPortalUnlocked) return;
     setLoadingList(true);
     try {
-      const res = await fetch('/api/tracking/admin/list', {
-        headers: { Authorization: `Bearer ${authToken}` },
-      });
-      if (res.status === 401) {
-        onAuthTokenChange(null);
+      if (isSupabaseConfigured && session) {
+        const items = await listShipmentsFromSupabase();
+        setRecords(items);
         return;
       }
-      const data = (await res.json()) as {
-        records?: ShipmentTrackingEntry[];
-        storageMode?: 'supabase' | 'local';
-        error?: string;
-      };
-      if (!res.ok) {
-        setCsvErrors([data.error || 'Could not load tracking records.']);
-        return;
-      }
-      if (data.storageMode) {
-        setStorageMode(data.storageMode);
-      }
-      const serverItems = Array.isArray(data.records) ? data.records : [];
-      if (data.storageMode === 'supabase') {
-        setRecords(serverItems);
-        return;
-      }
-      const localMap = readLocalTrackingStore();
-      const mergedMap = new Map<string, ShipmentTrackingEntry>();
-      for (const item of serverItems) mergedMap.set(normalizeAwb(item.awb), item);
-      for (const item of Object.values(localMap)) mergedMap.set(normalizeAwb(item.awb), item);
-      setRecords(
-        Array.from(mergedMap.values()).sort((a, b) =>
-          (b.updatedAt || '').localeCompare(a.updatedAt || '')
-        )
+
+      const localItems = Object.values(readLocalTrackingStore()).sort((a, b) =>
+        (b.updatedAt || '').localeCompare(a.updatedAt || '')
       );
-    } catch {
+      setRecords(localItems);
+    } catch (err) {
+      setCsvErrors([
+        err instanceof Error ? err.message : 'Could not load tracking records from Supabase.',
+      ]);
       setRecords(Object.values(readLocalTrackingStore()));
     } finally {
       setLoadingList(false);
     }
-  }, [authToken, onAuthTokenChange]);
+  }, [isPortalUnlocked, session]);
 
   const fetchInquiriesList = useCallback(async () => {
-    if (!authToken) return;
+    if (!isPortalUnlocked) return;
     setLoadingInquiries(true);
     try {
-      const res = await fetch('/api/inquiries/admin/list', {
-        headers: { Authorization: `Bearer ${authToken}` },
-      });
-      if (res.status === 401) {
-        onAuthTokenChange(null);
+      if (isSupabaseConfigured && session) {
+        const remoteItems = await listInquiriesFromSupabase();
+        const localItems = readLocalInquiries();
+        const mergedMap = new Map<string, CustomerInquiry>();
+        for (const item of localItems) mergedMap.set(item.referenceId.toUpperCase(), item);
+        for (const item of remoteItems) mergedMap.set(item.referenceId.toUpperCase(), item);
+        setInquiries(
+          Array.from(mergedMap.values()).sort((a, b) =>
+            (b.createdAt || '').localeCompare(a.createdAt || '')
+          )
+        );
         return;
       }
-      const data = (await res.json()) as { inquiries?: CustomerInquiry[] };
-      const serverItems = Array.isArray(data.inquiries) ? data.inquiries : [];
-      const localItems = readLocalInquiries();
-      const mergedMap = new Map<string, CustomerInquiry>();
-      for (const item of localItems) mergedMap.set(item.referenceId.toUpperCase(), item);
-      for (const item of serverItems) mergedMap.set(item.referenceId.toUpperCase(), item);
-      setInquiries(
-        Array.from(mergedMap.values()).sort((a, b) =>
-          (b.createdAt || '').localeCompare(a.createdAt || '')
-        )
-      );
-    } catch {
+
+      setInquiries(readLocalInquiries());
+    } catch (err) {
+      setCsvErrors([
+        err instanceof Error ? err.message : 'Could not load customer inquiries from Supabase.',
+      ]);
       setInquiries(readLocalInquiries());
     } finally {
       setLoadingInquiries(false);
     }
-  }, [authToken, onAuthTokenChange]);
+  }, [isPortalUnlocked, session]);
 
   useEffect(() => {
-    void checkAuthStatus();
-  }, [checkAuthStatus]);
-
-  useEffect(() => {
-    if (authToken) {
+    if (isPortalUnlocked) {
       void fetchAdminList();
       void fetchInquiriesList();
     }
-  }, [authToken, fetchAdminList, fetchInquiriesList]);
+  }, [isPortalUnlocked, fetchAdminList, fetchInquiriesList]);
 
   const handleAuthSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setAuthError(null);
-    const trimmed = passcodeInput.trim();
-    if (!trimmed) {
-      setAuthError('Please enter your staff upload passcode.');
+
+    if (!isSupabaseConfigured) {
+      setLocalPreviewActive(true);
+      return;
+    }
+
+    const emailTrimmed = staffEmail.trim();
+    if (!emailTrimmed || !staffPassword) {
+      setAuthError('Please enter your Supabase staff email and password.');
       return;
     }
 
     setAuthBusy(true);
     try {
-      const endpoint =
-        authMode === 'unclaimed' ? '/api/tracking/admin/claim' : '/api/tracking/admin/login';
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: trimmed }),
-      });
-      const data = (await res.json()) as { token?: string; authMode?: 'claimed'; error?: string };
-      if (!res.ok || !data.token) {
-        setAuthError(data.error || 'Authentication failed.');
-        return;
-      }
-      if (data.authMode) setAuthMode(data.authMode);
-      onAuthTokenChange(data.token);
-      setPasscodeInput('');
-    } catch {
-      setAuthError('Could not connect to tracking portal service.');
+      const signedInSession = await signInStaffWithSupabase(emailTrimmed, staffPassword);
+      setSession(signedInSession);
+      setStaffPassword('');
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Staff sign-in failed.');
     } finally {
       setAuthBusy(false);
     }
+  };
+
+  const handleSignOut = async () => {
+    if (isSupabaseConfigured) {
+      await signOutStaffFromSupabase();
+      setSession(null);
+    } else {
+      setLocalPreviewActive(false);
+    }
+    setRecords([]);
+    setInquiries([]);
   };
 
   const handleFileSelect = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -302,54 +300,35 @@ export function DispatchUploadPortal({
   };
 
   const handlePublishStaged = async () => {
-    if (!authToken || stagedRecords.length === 0) return;
+    if (!isPortalUnlocked || stagedRecords.length === 0) return;
     setUploadBusy(true);
     setUploadStatusMsg(null);
     setCsvErrors([]);
     try {
-      const res = await fetch('/api/tracking/admin/upload', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${authToken}`,
-        },
-        body: JSON.stringify({ records: stagedRecords }),
-      });
-      const data = (await res.json()) as {
-        uploadedCount?: number;
-        createdCount?: number;
-        updatedCount?: number;
-        totalRecords?: number;
-        storageMode?: 'supabase' | 'local';
-        error?: string;
-      };
-      if (!res.ok) {
-        setCsvErrors([data.error || 'Upload failed.']);
-        return;
-      }
-      if (data.storageMode !== 'supabase') {
+      if (isSupabaseConfigured && session) {
+        const result = await upsertShipmentsToSupabase(stagedRecords);
+        setUploadStatusMsg(
+          `Published ${result.uploadedCount} shipments to Supabase. Total live: ${result.totalRecords}.`
+        );
+      } else {
         writeLocalTrackingEntries(stagedRecords);
+        setUploadStatusMsg(
+          `Saved ${stagedRecords.length} shipments in browser storage.`
+        );
       }
-      setUploadStatusMsg(
-        `Published ${data.uploadedCount ?? stagedRecords.length} shipments (${data.storageMode === 'supabase' ? 'Synced to Supabase' : `${data.createdCount ?? 0} new, ${data.updatedCount ?? 0} updated`}). Total live: ${data.totalRecords ?? '—'}.`
-      );
       setStagedRecords([]);
       setCsvFileName(null);
       setScientificCount(0);
       await fetchAdminList();
-    } catch {
-      writeLocalTrackingEntries(stagedRecords);
-      setUploadStatusMsg(
-        `Saved ${stagedRecords.length} shipments locally in this browser for instant lookup.`
-      );
-      await fetchAdminList();
+    } catch (err) {
+      setCsvErrors([err instanceof Error ? err.message : 'Upload failed.']);
     } finally {
       setUploadBusy(false);
     }
   };
 
   const handleSyncTemplate = async () => {
-    if (!authToken) return;
+    if (!isPortalUnlocked) return;
     setUploadBusy(true);
     setUploadStatusMsg(null);
     setCsvErrors([]);
@@ -359,32 +338,22 @@ export function DispatchUploadPortal({
         setCsvErrors(['Could not load built-in template CSV.']);
         return;
       }
-      const res = await fetch('/api/tracking/admin/upload', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${authToken}`,
-        },
-        body: JSON.stringify({ records: templateRows }),
-      });
-      const data = (await res.json()) as {
-        uploadedCount?: number;
-        storageMode?: 'supabase' | 'local';
-        error?: string;
-      };
-      if (!res.ok) {
-        setCsvErrors([data.error || 'Could not import built-in template.']);
-        return;
-      }
-      if (data.storageMode !== 'supabase') {
+      if (isSupabaseConfigured && session) {
+        const result = await upsertShipmentsToSupabase(templateRows);
+        setUploadStatusMsg(
+          `Imported ${result.uploadedCount} built-in template rows into Supabase shipments table.`
+        );
+      } else {
         writeLocalTrackingEntries(templateRows);
+        setUploadStatusMsg(
+          `Imported ${templateRows.length} built-in template rows into local preview tracking.`
+        );
       }
-      setUploadStatusMsg(
-        `Imported ${data.uploadedCount ?? templateRows.length} built-in template rows into ${data.storageMode === 'supabase' ? 'Supabase shipments table' : 'live tracking'}.`
-      );
       await fetchAdminList();
-    } catch {
-      setCsvErrors(['Could not import built-in template.']);
+    } catch (err) {
+      setCsvErrors([
+        err instanceof Error ? err.message : 'Could not import built-in template.',
+      ]);
     } finally {
       setUploadBusy(false);
     }
@@ -392,7 +361,7 @@ export function DispatchUploadPortal({
 
   const handleSingleSave = async (e: FormEvent) => {
     e.preventDefault();
-    if (!authToken) return;
+    if (!isPortalUnlocked) return;
     setSingleFormMsg(null);
 
     const cleanAwb = normalizeAwb(formAwb);
@@ -432,30 +401,18 @@ export function DispatchUploadPortal({
     });
 
     try {
-      const res = await fetch('/api/tracking/admin/upload', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${authToken}`,
-        },
-        body: JSON.stringify({ records: [entry] }),
-      });
-      const data = (await res.json()) as { storageMode?: 'supabase' | 'local'; error?: string };
-      if (!res.ok) {
-        setSingleFormMsg(data.error || 'Could not save tracking record.');
-        return;
-      }
-      if (data.storageMode !== 'supabase') {
+      if (isSupabaseConfigured && session) {
+        await upsertShipmentsToSupabase([entry]);
+        setSingleFormMsg(
+          `Saved TRACK ID ${cleanAwb} to Supabase. Live for customer lookup across devices now.`
+        );
+      } else {
         writeLocalTrackingEntries([entry]);
+        setSingleFormMsg(`Saved TRACK ID ${cleanAwb} in browser storage.`);
       }
-      setSingleFormMsg(
-        `Saved TRACK ID ${cleanAwb}${data.storageMode === 'supabase' ? ' to Supabase' : ''}. Live for customer lookup across devices now.`
-      );
       await fetchAdminList();
-    } catch {
-      writeLocalTrackingEntries([entry]);
-      setSingleFormMsg(`Saved TRACK ID ${cleanAwb} in browser storage.`);
-      await fetchAdminList();
+    } catch (err) {
+      setSingleFormMsg(err instanceof Error ? err.message : 'Could not save tracking record.');
     }
   };
 
@@ -489,56 +446,44 @@ export function DispatchUploadPortal({
   };
 
   const handleDeleteAwb = async (entry: ShipmentTrackingEntry) => {
-    if (!authToken) return;
-    if (storageMode !== 'supabase') {
-      removeLocalTrackingEntry(entry.awb);
-    }
+    if (!isPortalUnlocked) return;
     try {
-      const res = await fetch(`/api/tracking/admin/${encodeURIComponent(entry.awb)}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${authToken}` },
-      });
-      if (!res.ok) {
-        const data = (await res.json()) as { error?: string };
-        setCsvErrors([data.error || 'Could not delete AWB record.']);
+      if (isSupabaseConfigured && session) {
+        await deleteShipmentFromSupabase(entry.awb);
+      } else {
+        removeLocalTrackingEntry(entry.awb);
       }
       await fetchAdminList();
-    } catch {
-      await fetchAdminList();
+    } catch (err) {
+      setCsvErrors([err instanceof Error ? err.message : 'Could not delete AWB record.']);
     }
   };
 
   const handleUpdateInquiryStatus = async (referenceId: string, status: InquiryStatus) => {
-    if (!authToken) return;
+    if (!isPortalUnlocked) return;
     updateLocalInquiryStatus(referenceId, status);
     setInquiries((prev) =>
       prev.map((item) => (item.referenceId === referenceId ? { ...item, status } : item))
     );
-    try {
-      await fetch(`/api/inquiries/admin/${encodeURIComponent(referenceId)}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${authToken}`,
-        },
-        body: JSON.stringify({ status }),
-      });
-    } catch {
-      // local update already applied
+    if (isSupabaseConfigured && session) {
+      try {
+        await updateInquiryStatusInSupabase(referenceId, status);
+      } catch (err) {
+        setCsvErrors([err instanceof Error ? err.message : 'Could not update inquiry status.']);
+      }
     }
   };
 
   const handleDeleteInquiry = async (referenceId: string) => {
-    if (!authToken) return;
+    if (!isPortalUnlocked) return;
     deleteLocalInquiry(referenceId);
     setInquiries((prev) => prev.filter((item) => item.referenceId !== referenceId));
-    try {
-      await fetch(`/api/inquiries/admin/${encodeURIComponent(referenceId)}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${authToken}` },
-      });
-    } catch {
-      // local removal already applied
+    if (isSupabaseConfigured && session) {
+      try {
+        await deleteInquiryFromSupabase(referenceId);
+      } catch (err) {
+        setCsvErrors([err instanceof Error ? err.message : 'Could not delete inquiry.']);
+      }
     }
   };
 
@@ -573,7 +518,7 @@ export function DispatchUploadPortal({
 
   const newInquiriesCount = inquiries.filter((i) => i.status === 'New').length;
 
-  if (!authToken) {
+  if (!isPortalUnlocked) {
     return (
       <form
         onSubmit={handleAuthSubmit}
@@ -584,47 +529,61 @@ export function DispatchUploadPortal({
             Staff Dispatch Portal
           </span>
           <h3 className="font-headline text-title-lg text-deep-navy">
-            {authMode === 'unclaimed'
-              ? 'Create Your Staff Passcode (First-Time Setup)'
-              : 'Sign In to Manage Tracking & Customer Inquiries'}
+            {isSupabaseConfigured
+              ? 'Sign In to Manage Tracking & Customer Inquiries'
+              : 'Local Preview Mode (Supabase Env Not Configured Yet)'}
           </h3>
           <p className="font-body text-body-sm text-light-on-surface-variant">
-            {authMode === 'unclaimed'
-              ? 'Choose a 6+ character staff passcode to protect daily tracking sheet uploads and the customer quote inquiries inbox.'
-              : 'Enter your MANAD staff passcode to upload Excel/CSV tracking sheets or manage submitted customer quote enquiries.'}
+            {isSupabaseConfigured
+              ? 'Sign in with your Supabase staff email and password to upload Excel/CSV tracking sheets and manage customer quote inquiries across devices.'
+              : 'Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in Vercel or .env to enable multi-device Supabase Auth and storage, or open local browser preview below.'}
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3">
-          <input
-            type="password"
-            value={passcodeInput}
-            onChange={(e) => setPasscodeInput(e.target.value)}
-            placeholder={
-              authMode === 'unclaimed'
-                ? 'Choose a staff passcode (min 6 chars)'
-                : 'Enter staff passcode'
-            }
-            aria-label="Staff Dispatch Passcode"
-            className="flex-1 px-3.5 py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-deep-navy font-body text-body-md focus:border-light-primary focus:outline-none"
-          />
-          <button
-            type="submit"
-            disabled={authBusy || authMode === 'loading'}
-            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-md font-semibold hover:bg-deep-navy transition-colors duration-150 whitespace-nowrap shrink-0"
-          >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              lock_open
-            </span>
-            <span>
-              {authBusy
-                ? 'Verifying…'
-                : authMode === 'unclaimed'
-                  ? 'Set Passcode & Open Portal'
-                  : 'Sign In to Staff Portal'}
-            </span>
-          </button>
-        </div>
+        {isSupabaseConfigured ? (
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <input
+              type="email"
+              value={staffEmail}
+              onChange={(e) => setStaffEmail(e.target.value)}
+              placeholder="Staff email (e.g. mangesh.tawari@manadexpress.in)"
+              aria-label="Staff Email"
+              autoComplete="username"
+              className="sm:col-span-5 px-3.5 py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-deep-navy font-body text-body-md focus:border-light-primary focus:outline-none"
+            />
+            <input
+              type="password"
+              value={staffPassword}
+              onChange={(e) => setStaffPassword(e.target.value)}
+              placeholder="Staff password"
+              aria-label="Staff Password"
+              autoComplete="current-password"
+              className="sm:col-span-4 px-3.5 py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-deep-navy font-body text-body-md focus:border-light-primary focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={authBusy || !authChecked}
+              className="sm:col-span-3 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-md font-semibold hover:bg-deep-navy transition-colors duration-150 whitespace-nowrap shrink-0 disabled:opacity-60"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                lock_open
+              </span>
+              <span>{authBusy ? 'Signing In…' : 'Sign In to Staff Portal'}</span>
+            </button>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-md font-semibold hover:bg-deep-navy transition-colors duration-150 whitespace-nowrap shrink-0"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                inventory
+              </span>
+              <span>Open Local Browser Workspace</span>
+            </button>
+          </div>
+        )}
 
         {authError && (
           <p role="alert" className="font-body text-body-sm text-light-error font-medium">
@@ -641,9 +600,9 @@ export function DispatchUploadPortal({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-light-outline-variant">
         <div className="flex flex-col gap-1">
           <span className="font-body text-label-sm text-success uppercase tracking-wider font-semibold">
-            {storageMode === 'supabase'
-              ? 'Connected to Supabase Multi-Device Database'
-              : 'Authenticated Dispatch Operations'}
+            {isSupabaseConfigured && session
+              ? `Connected to Supabase (${session.user.email || 'Staff'})`
+              : 'Local Browser Preview Mode'}
           </span>
           <h3 className="font-headline text-title-lg text-deep-navy">
             Daily Tracking Upload &amp; MANAD Sheet Manager
@@ -747,7 +706,7 @@ export function DispatchUploadPortal({
 
           <button
             type="button"
-            onClick={() => onAuthTokenChange(null)}
+            onClick={() => void handleSignOut()}
             className="inline-flex items-center gap-1 px-3 py-2 rounded-md text-supporting-grey hover:text-deep-navy font-body text-label-sm whitespace-nowrap shrink-0"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
