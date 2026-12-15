@@ -1,5 +1,10 @@
 import { CustomerInquiry, InquiryStatus } from './inquiryUtils';
-import { normalizeAwb, ShipmentTrackingEntry } from './trackingUtils';
+import {
+  decodeSpreadsheetBytes,
+  normalizeAwb,
+  parseTrackingCsv,
+  ShipmentTrackingEntry,
+} from './trackingUtils';
 
 const BUILTIN_TEMPLATE_URL = '/assets/aistudio/MANAD_Tracking_Upload_Template_919d6338.csv';
 const LOCAL_TRACKING_KEY = 'manad_tracking_records_v1';
@@ -13,7 +18,6 @@ export async function loadBuiltInTemplateShipments(): Promise<ShipmentTrackingEn
       const res = await fetch(BUILTIN_TEMPLATE_URL);
       if (!res.ok) return [];
       const buf = new Uint8Array(await res.arrayBuffer());
-      const { decodeSpreadsheetBytes, parseTrackingCsv } = await import('./trackingUtils');
       const text = decodeSpreadsheetBytes(buf);
       const parsed = parseTrackingCsv(text);
       return parsed.records;

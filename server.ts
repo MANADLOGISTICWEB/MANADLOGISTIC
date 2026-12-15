@@ -1,4 +1,6 @@
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import crypto from 'crypto';
+import 'dotenv/config';
 import express from 'express';
 import type { NextFunction, Request, Response } from 'express';
 import fs from 'fs';
@@ -17,6 +19,8 @@ import {
   normalizeAwb,
   parseTrackingCsv,
   type ShipmentTrackingEntry,
+  type TrackingMilestone,
+  type TrackingStatusTone,
 } from './src/data/trackingUtils.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -38,6 +42,149 @@ const BUILTIN_TEMPLATE_CSV = path.resolve(
 const TOKEN_SECRET =
   process.env.TRACKING_TOKEN_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
+
+// Server-side Supabase client (prefers service role key for authenticated staff writes)
+const SUPABASE_URL = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').trim();
+const SUPABASE_KEY = (
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  process.env.SUPABASE_ANON_KEY ||
+  process.env.VITE_SUPABASE_ANON_KEY ||
+  ''
+).trim();
+
+const supabaseServer: SupabaseClient | null =
+  SUPABASE_URL && SUPABASE_KEY
+    ? createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      })
+    : null;
+
+interface SupabaseShipmentRow {
+  awb: string;
+  aliases: string[];
+  parcel_picked_up_date: string;
+  from_contact_name: string;
+  from_address: string;
+  from_city: string;
+  from_pincode: string;
+  from_phone_number: string;
+  to_contact_name: string;
+  to_address: string;
+  to_city: string;
+  to_pincode: string;
+  to_phone_number: string;
+  material: string;
+  courier_partner: string;
+  boxes: string;
+  service_mode: string;
+  zone: string;
+  oda_location: string;
+  eta: string;
+  remarks: string;
+  current_status: string;
+  custody_confirmed_by: string;
+  origin: string;
+  destination: string;
+  route: string;
+  current_location: string;
+  last_updated: string;
+  booking_date: string;
+  status_tone: string;
+  status_icon: string;
+  milestones: TrackingMilestone[];
+  updated_at: string;
+}
+
+function entryToSupabaseRow(entry: ShipmentTrackingEntry): SupabaseShipmentRow {
+  return {
+    awb: normalizeAwb(entry.awb),
+    aliases:
+      Array.isArray(entry.aliases) && entry.aliases.length > 0
+        ? entry.aliases.map((a) => normalizeAwb(a))
+        : [normalizeAwb(entry.awb)],
+    parcel_picked_up_date: entry.parcelPickedUpDate || '',
+    from_contact_name: entry.fromContactName || '',
+    from_address: entry.fromAddress || '',
+    from_city: entry.fromCity || '',
+    from_pincode: entry.fromPincode || '',
+    from_phone_number: entry.fromPhoneNumber || '',
+    to_contact_name: entry.toContactName || '',
+    to_address: entry.toAddress || '',
+    to_city: entry.toCity || '',
+    to_pincode: entry.toPincode || '',
+    to_phone_number: entry.toPhoneNumber || '',
+    material: entry.material || '',
+    courier_partner: entry.courierPartner || 'MANAD LG',
+    boxes: entry.boxes || '1',
+    service_mode: entry.serviceMode || 'Express',
+    zone: entry.zone || 'West',
+    oda_location: entry.odaLocation || 'Standard',
+    eta: entry.eta || 'In Progress',
+    remarks: entry.remarks || '',
+    current_status: entry.currentStatus || 'Booked',
+    custody_confirmed_by: entry.custodyConfirmedBy || '',
+    origin: entry.origin || '',
+    destination: entry.destination || '',
+    route: entry.route || '',
+    current_location: entry.currentLocation || '',
+    last_updated: entry.lastUpdated || '',
+    booking_date: entry.bookingDate || '',
+    status_tone: entry.statusTone || 'primary',
+    status_icon: entry.statusIcon || 'local_shipping',
+    milestones: Array.isArray(entry.milestones) ? entry.milestones : [],
+    updated_at: entry.updatedAt || new Date().toISOString(),
+  };
+}
+
+function supabaseRowToEntry(row: SupabaseShipmentRow): ShipmentTrackingEntry {
+  const tone: TrackingStatusTone =
+    row.status_tone === 'success' || row.status_tone === 'warning' ? row.status_tone : 'primary';
+
+  return {
+    awb: row.awb,
+    aliases: Array.isArray(row.aliases) && row.aliases.length > 0 ? row.aliases : [row.awb],
+    parcelPickedUpDate: row.parcel_picked_up_date || '',
+    fromContactName: row.from_contact_name || '',
+    fromAddress: row.from_address || '',
+    fromCity: row.from_city || '',
+    fromPincode: row.from_pincode || '',
+    fromPhoneNumber: row.from_phone_number || '',
+    toContactName: row.to_contact_name || '',
+    toAddress: row.to_address || '',
+    toCity: row.to_city || '',
+    toPincode: row.to_pincode || '',
+    toPhoneNumber: row.to_phone_number || '',
+    material: row.material || '',
+    courierPartner: row.courier_partner || 'MANAD LG',
+    boxes: row.boxes || '1',
+    serviceMode: row.service_mode || 'Express',
+    zone: row.zone || 'West',
+    odaLocation: row.oda_location || 'Standard',
+    eta: row.eta || 'In Progress',
+    remarks: row.remarks || '',
+    currentStatus: row.current_status || 'Booked',
+    custodyConfirmedBy: row.custody_confirmed_by || '',
+    origin: row.origin || '',
+    destination: row.destination || '',
+    route: row.route || '',
+    currentLocation: row.current_location || '',
+    lastUpdated: row.last_updated || '',
+    bookingDate: row.booking_date || '',
+    statusTone: tone,
+    statusIcon: row.status_icon || 'local_shipping',
+    milestones: Array.isArray(row.milestones) ? row.milestones : [],
+    updatedAt: row.updated_at || new Date().toISOString(),
+    isSample: false,
+  };
+}
+
+function sanitizePublicRecord(entry: ShipmentTrackingEntry): ShipmentTrackingEntry {
+  return {
+    ...entry,
+    fromPhoneNumber: '',
+    toPhoneNumber: '',
+  };
+}
 
 interface AdminAuthRecord {
   salt: string;
@@ -255,16 +402,56 @@ async function startServer(): Promise<void> {
   app.use(express.json({ limit: '2mb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
-    res.json({ ok: true });
+    res.json({
+      ok: true,
+      storage: supabaseServer ? 'supabase' : 'local',
+    });
   });
 
   // Public customer lookup: exact Tracking ID / AWB match (including // multi-AWB aliases)
-  app.get('/api/tracking', (req: Request, res: Response) => {
+  app.get('/api/tracking', async (req: Request, res: Response) => {
     const rawAwb = typeof req.query.awb === 'string' ? req.query.awb : '';
     const cleanAwb = normalizeAwb(rawAwb);
     if (!cleanAwb) {
       res.status(400).json({ found: false, message: 'Tracking ID / AWB is required.' });
       return;
+    }
+
+    if (supabaseServer) {
+      try {
+        const { data: exactRow, error: exactErr } = await supabaseServer
+          .from('shipments')
+          .select('*')
+          .eq('awb', cleanAwb)
+          .maybeSingle();
+
+        if (!exactErr && exactRow) {
+          res.json({
+            found: true,
+            source: 'supabase',
+            record: sanitizePublicRecord(supabaseRowToEntry(exactRow as SupabaseShipmentRow)),
+          });
+          return;
+        }
+
+        const { data: aliasRow, error: aliasErr } = await supabaseServer
+          .from('shipments')
+          .select('*')
+          .contains('aliases', [cleanAwb])
+          .limit(1)
+          .maybeSingle();
+
+        if (!aliasErr && aliasRow) {
+          res.json({
+            found: true,
+            source: 'supabase',
+            record: sanitizePublicRecord(supabaseRowToEntry(aliasRow as SupabaseShipmentRow)),
+          });
+          return;
+        }
+      } catch (err) {
+        console.warn('Supabase lookup fallback to local store:', err);
+      }
     }
 
     const store = readStore();
@@ -279,7 +466,7 @@ async function startServer(): Promise<void> {
       return;
     }
 
-    res.json({ found: true, record });
+    res.json({ found: true, source: 'local', record: sanitizePublicRecord(record) });
   });
 
   // Dispatch auth status
@@ -287,6 +474,7 @@ async function startServer(): Promise<void> {
     res.json({
       authMode: getAuthMode(),
       authenticated: verifyBearerToken(req.headers.authorization),
+      storageMode: supabaseServer ? 'supabase' : 'local',
     });
   });
 
@@ -340,16 +528,42 @@ async function startServer(): Promise<void> {
   });
 
   // Staff list of all active tracking entries
-  app.get('/api/tracking/admin/list', requireDispatchAuth, (_req: Request, res: Response) => {
+  app.get('/api/tracking/admin/list', requireDispatchAuth, async (_req: Request, res: Response) => {
+    if (supabaseServer) {
+      try {
+        const { data, error } = await supabaseServer
+          .from('shipments')
+          .select('*')
+          .order('updated_at', { ascending: false })
+          .limit(500);
+
+        if (error) {
+          res.status(502).json({
+            error: `Supabase query failed: ${error.message}`,
+          });
+          return;
+        }
+
+        const list = (data || []).map((row) => supabaseRowToEntry(row as SupabaseShipmentRow));
+        res.json({ records: list, total: list.length, storageMode: 'supabase' });
+        return;
+      } catch (err) {
+        res.status(502).json({
+          error: err instanceof Error ? err.message : 'Could not read shipments from Supabase.',
+        });
+        return;
+      }
+    }
+
     const store = readStore();
     const list = Object.values(store)
       .sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''))
       .slice(0, 500);
-    res.json({ records: list, total: Object.keys(store).length });
+    res.json({ records: list, total: Object.keys(store).length, storageMode: 'local' });
   });
 
   // Staff CSV upload or single/batch upsert
-  app.post('/api/tracking/admin/upload', requireDispatchAuth, (req: Request, res: Response) => {
+  app.post('/api/tracking/admin/upload', requireDispatchAuth, async (req: Request, res: Response) => {
     let incoming: ShipmentTrackingEntry[] = [];
     let skippedRows = 0;
     let errors: string[] = [];
@@ -381,6 +595,50 @@ async function startServer(): Promise<void> {
       return;
     }
 
+    if (supabaseServer) {
+      try {
+        const deduped = new Map<string, SupabaseShipmentRow>();
+        for (const item of incoming) {
+          const row = entryToSupabaseRow(item);
+          deduped.set(row.awb, row);
+        }
+        const rows = Array.from(deduped.values());
+
+        for (let i = 0; i < rows.length; i += 250) {
+          const chunk = rows.slice(i, i + 250);
+          const { error } = await supabaseServer
+            .from('shipments')
+            .upsert(chunk, { onConflict: 'awb' });
+          if (error) {
+            res.status(502).json({
+              error: `Supabase upload failed: ${error.message}`,
+            });
+            return;
+          }
+        }
+
+        const { count } = await supabaseServer
+          .from('shipments')
+          .select('awb', { count: 'exact', head: true });
+
+        res.json({
+          uploadedCount: rows.length,
+          createdCount: rows.length,
+          updatedCount: 0,
+          skippedRows,
+          errors,
+          totalRecords: count ?? rows.length,
+          storageMode: 'supabase',
+        });
+        return;
+      } catch (err) {
+        res.status(502).json({
+          error: err instanceof Error ? err.message : 'Failed to save shipments to Supabase.',
+        });
+        return;
+      }
+    }
+
     const store = readStore();
     let createdCount = 0;
     let updatedCount = 0;
@@ -404,21 +662,40 @@ async function startServer(): Promise<void> {
       skippedRows,
       errors,
       totalRecords: Object.keys(store).length,
+      storageMode: 'local',
     });
   });
 
   // Delete an AWB entry
-  app.delete('/api/tracking/admin/:awb', requireDispatchAuth, (req: Request, res: Response) => {
+  app.delete('/api/tracking/admin/:awb', requireDispatchAuth, async (req: Request, res: Response) => {
     const awbParam = Array.isArray(req.params.awb) ? req.params.awb[0] : req.params.awb;
     const key = normalizeAwb(awbParam || '');
+    if (!key) {
+      res.status(400).json({ error: 'AWB key is required.' });
+      return;
+    }
+
+    if (supabaseServer) {
+      const { error } = await supabaseServer.from('shipments').delete().eq('awb', key);
+      if (error) {
+        res.status(502).json({ error: `Supabase delete failed: ${error.message}` });
+        return;
+      }
+      const { count } = await supabaseServer
+        .from('shipments')
+        .select('awb', { count: 'exact', head: true });
+      res.json({ deleted: key, totalRecords: count ?? 0, storageMode: 'supabase' });
+      return;
+    }
+
     const store = readStore();
-    if (!key || !store[key]) {
+    if (!store[key]) {
       res.status(404).json({ error: 'AWB record not found.' });
       return;
     }
     delete store[key];
     writeStore(store);
-    res.json({ deleted: key, totalRecords: Object.keys(store).length });
+    res.json({ deleted: key, totalRecords: Object.keys(store).length, storageMode: 'local' });
   });
 
   // Public customer quote inquiry submission

@@ -8,6 +8,7 @@ import {
   normalizeAwb,
   ShipmentTrackingEntry,
 } from '../data/trackingUtils';
+import { lookupPublicShipmentInSupabase } from '../lib/supabase';
 import { DispatchUploadPortal } from './DispatchUploadPortal';
 
 const SEED_LIST = createSeedShipments();
@@ -35,25 +36,10 @@ export function TrackingSection() {
   const [searching, setSearching] = useState(false);
 
   const [portalOpen, setPortalOpen] = useState(false);
-  const [staffAuthToken, setStaffAuthToken] = useState<string | null>(() => {
-    try {
-      return window.sessionStorage.getItem('manad_staff_token');
-    } catch {
-      return null;
-    }
-  });
+  const [staffAuthToken, setStaffAuthToken] = useState<string | null>(null);
 
   const handleAuthTokenChange = useCallback((token: string | null) => {
     setStaffAuthToken(token);
-    try {
-      if (token) {
-        window.sessionStorage.setItem('manad_staff_token', token);
-      } else {
-        window.sessionStorage.removeItem('manad_staff_token');
-      }
-    } catch {
-      // ignore storage errors
-    }
   }, []);
 
   const lookupShipment = useCallback(async (rawAwb: string) => {
@@ -68,12 +54,6 @@ export function TrackingSection() {
     setSearching(true);
 
     try {
-      const localMatch = lookupLocalTracking(clean);
-      if (localMatch) {
-        setActiveRecord(localMatch);
-        return;
-      }
-
       const res = await fetch(`/api/tracking?awb=${encodeURIComponent(clean)}`);
       if (res.ok) {
         const data = (await res.json()) as { found: boolean; record?: ShipmentTrackingEntry };
@@ -81,6 +61,18 @@ export function TrackingSection() {
           setActiveRecord(data.record);
           return;
         }
+      }
+
+      const supabaseMatch = await lookupPublicShipmentInSupabase(clean);
+      if (supabaseMatch) {
+        setActiveRecord(supabaseMatch);
+        return;
+      }
+
+      const localMatch = lookupLocalTracking(clean);
+      if (localMatch) {
+        setActiveRecord(localMatch);
+        return;
       }
 
       const templateRecords = await loadBuiltInTemplateShipments();
@@ -104,6 +96,11 @@ export function TrackingSection() {
         );
       }
     } catch {
+      const supabaseMatch = await lookupPublicShipmentInSupabase(clean).catch(() => null);
+      if (supabaseMatch) {
+        setActiveRecord(supabaseMatch);
+        return;
+      }
       const localMatch = lookupLocalTracking(clean);
       if (localMatch) {
         setActiveRecord(localMatch);

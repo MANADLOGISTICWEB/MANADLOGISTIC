@@ -70,6 +70,7 @@ export function DispatchUploadPortal({
   onPreviewAwb,
 }: DispatchUploadPortalProps) {
   const [authMode, setAuthMode] = useState<'loading' | 'unclaimed' | 'claimed' | 'env'>('loading');
+  const [storageMode, setStorageMode] = useState<'supabase' | 'local'>('local');
   const [passcodeInput, setPasscodeInput] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
@@ -130,8 +131,12 @@ export function DispatchUploadPortal({
       const data = (await res.json()) as {
         authMode: 'unclaimed' | 'claimed' | 'env';
         authenticated: boolean;
+        storageMode?: 'supabase' | 'local';
       };
       setAuthMode(data.authMode);
+      if (data.storageMode) {
+        setStorageMode(data.storageMode);
+      }
       if (authToken && !data.authenticated) {
         onAuthTokenChange(null);
       }
@@ -151,8 +156,23 @@ export function DispatchUploadPortal({
         onAuthTokenChange(null);
         return;
       }
-      const data = (await res.json()) as { records?: ShipmentTrackingEntry[] };
+      const data = (await res.json()) as {
+        records?: ShipmentTrackingEntry[];
+        storageMode?: 'supabase' | 'local';
+        error?: string;
+      };
+      if (!res.ok) {
+        setCsvErrors([data.error || 'Could not load tracking records.']);
+        return;
+      }
+      if (data.storageMode) {
+        setStorageMode(data.storageMode);
+      }
       const serverItems = Array.isArray(data.records) ? data.records : [];
+      if (data.storageMode === 'supabase') {
+        setRecords(serverItems);
+        return;
+      }
       const localMap = readLocalTrackingStore();
       const mergedMap = new Map<string, ShipmentTrackingEntry>();
       for (const item of serverItems) mergedMap.set(normalizeAwb(item.awb), item);
@@ -286,7 +306,6 @@ export function DispatchUploadPortal({
     setUploadBusy(true);
     setUploadStatusMsg(null);
     setCsvErrors([]);
-    writeLocalTrackingEntries(stagedRecords);
     try {
       const res = await fetch('/api/tracking/admin/upload', {
         method: 'POST',
@@ -301,20 +320,25 @@ export function DispatchUploadPortal({
         createdCount?: number;
         updatedCount?: number;
         totalRecords?: number;
+        storageMode?: 'supabase' | 'local';
         error?: string;
       };
       if (!res.ok) {
         setCsvErrors([data.error || 'Upload failed.']);
         return;
       }
+      if (data.storageMode !== 'supabase') {
+        writeLocalTrackingEntries(stagedRecords);
+      }
       setUploadStatusMsg(
-        `Published ${data.uploadedCount ?? stagedRecords.length} shipments (${data.createdCount ?? 0} new, ${data.updatedCount ?? 0} updated). Total live: ${data.totalRecords ?? '—'}.`
+        `Published ${data.uploadedCount ?? stagedRecords.length} shipments (${data.storageMode === 'supabase' ? 'Synced to Supabase' : `${data.createdCount ?? 0} new, ${data.updatedCount ?? 0} updated`}). Total live: ${data.totalRecords ?? '—'}.`
       );
       setStagedRecords([]);
       setCsvFileName(null);
       setScientificCount(0);
       await fetchAdminList();
     } catch {
+      writeLocalTrackingEntries(stagedRecords);
       setUploadStatusMsg(
         `Saved ${stagedRecords.length} shipments locally in this browser for instant lookup.`
       );
@@ -335,7 +359,6 @@ export function DispatchUploadPortal({
         setCsvErrors(['Could not load built-in template CSV.']);
         return;
       }
-      writeLocalTrackingEntries(templateRows);
       const res = await fetch('/api/tracking/admin/upload', {
         method: 'POST',
         headers: {
@@ -344,9 +367,20 @@ export function DispatchUploadPortal({
         },
         body: JSON.stringify({ records: templateRows }),
       });
-      const data = (await res.json()) as { uploadedCount?: number };
+      const data = (await res.json()) as {
+        uploadedCount?: number;
+        storageMode?: 'supabase' | 'local';
+        error?: string;
+      };
+      if (!res.ok) {
+        setCsvErrors([data.error || 'Could not import built-in template.']);
+        return;
+      }
+      if (data.storageMode !== 'supabase') {
+        writeLocalTrackingEntries(templateRows);
+      }
       setUploadStatusMsg(
-        `Imported ${data.uploadedCount ?? templateRows.length} built-in template rows into live tracking.`
+        `Imported ${data.uploadedCount ?? templateRows.length} built-in template rows into ${data.storageMode === 'supabase' ? 'Supabase shipments table' : 'live tracking'}.`
       );
       await fetchAdminList();
     } catch {
@@ -397,8 +431,6 @@ export function DispatchUploadPortal({
       isSample: false,
     });
 
-    writeLocalTrackingEntries([entry]);
-
     try {
       const res = await fetch('/api/tracking/admin/upload', {
         method: 'POST',
@@ -408,14 +440,20 @@ export function DispatchUploadPortal({
         },
         body: JSON.stringify({ records: [entry] }),
       });
-      const data = (await res.json()) as { error?: string };
+      const data = (await res.json()) as { storageMode?: 'supabase' | 'local'; error?: string };
       if (!res.ok) {
         setSingleFormMsg(data.error || 'Could not save tracking record.');
         return;
       }
-      setSingleFormMsg(`Saved TRACK ID ${cleanAwb}. Live for customer lookup now.`);
+      if (data.storageMode !== 'supabase') {
+        writeLocalTrackingEntries([entry]);
+      }
+      setSingleFormMsg(
+        `Saved TRACK ID ${cleanAwb}${data.storageMode === 'supabase' ? ' to Supabase' : ''}. Live for customer lookup across devices now.`
+      );
       await fetchAdminList();
     } catch {
+      writeLocalTrackingEntries([entry]);
       setSingleFormMsg(`Saved TRACK ID ${cleanAwb} in browser storage.`);
       await fetchAdminList();
     }
@@ -452,12 +490,18 @@ export function DispatchUploadPortal({
 
   const handleDeleteAwb = async (entry: ShipmentTrackingEntry) => {
     if (!authToken) return;
-    removeLocalTrackingEntry(entry.awb);
+    if (storageMode !== 'supabase') {
+      removeLocalTrackingEntry(entry.awb);
+    }
     try {
-      await fetch(`/api/tracking/admin/${encodeURIComponent(entry.awb)}`, {
+      const res = await fetch(`/api/tracking/admin/${encodeURIComponent(entry.awb)}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${authToken}` },
       });
+      if (!res.ok) {
+        const data = (await res.json()) as { error?: string };
+        setCsvErrors([data.error || 'Could not delete AWB record.']);
+      }
       await fetchAdminList();
     } catch {
       await fetchAdminList();
@@ -597,7 +641,9 @@ export function DispatchUploadPortal({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-light-outline-variant">
         <div className="flex flex-col gap-1">
           <span className="font-body text-label-sm text-success uppercase tracking-wider font-semibold">
-            Authenticated Dispatch Operations
+            {storageMode === 'supabase'
+              ? 'Connected to Supabase Multi-Device Database'
+              : 'Authenticated Dispatch Operations'}
           </span>
           <h3 className="font-headline text-title-lg text-deep-navy">
             Daily Tracking Upload &amp; MANAD Sheet Manager
