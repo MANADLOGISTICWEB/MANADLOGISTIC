@@ -43,21 +43,54 @@ const TOKEN_SECRET =
   process.env.TRACKING_TOKEN_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
 
-// Server-side Supabase client (prefers service role key for authenticated staff writes)
-const SUPABASE_URL = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').trim();
-const SUPABASE_KEY = (
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  process.env.SUPABASE_ANON_KEY ||
-  process.env.VITE_SUPABASE_ANON_KEY ||
-  ''
-).trim();
+function parseSafeSupabaseUrl(raw: string | undefined): string | null {
+  const cleaned = (raw || '').trim().replace(/^['"]|['"]$/g, '');
+  if (!cleaned || /^MY_/i.test(cleaned) || /placeholder|your[-_]/i.test(cleaned)) {
+    return null;
+  }
+  const withScheme =
+    /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(cleaned) ? `https://${cleaned}` : cleaned;
+  try {
+    const parsed = new URL(withScheme);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+    if (!parsed.hostname || (parsed.hostname !== 'localhost' && !parsed.hostname.includes('.'))) {
+      return null;
+    }
+    return parsed.origin;
+  } catch {
+    return null;
+  }
+}
 
-const supabaseServer: SupabaseClient | null =
-  SUPABASE_URL && SUPABASE_KEY
-    ? createClient(SUPABASE_URL, SUPABASE_KEY, {
-        auth: { persistSession: false, autoRefreshToken: false },
-      })
-    : null;
+function parseSafeSupabaseKey(raw: string | undefined): string | null {
+  const cleaned = (raw || '').trim().replace(/^['"]|['"]$/g, '');
+  if (!cleaned || /^MY_/i.test(cleaned) || /placeholder|your[-_]/i.test(cleaned)) {
+    return null;
+  }
+  return cleaned;
+}
+
+// Server-side Supabase client (prefers service role key for authenticated staff writes)
+const SUPABASE_URL = parseSafeSupabaseUrl(
+  process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
+);
+const SUPABASE_KEY = parseSafeSupabaseKey(
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.VITE_SUPABASE_ANON_KEY
+);
+
+const supabaseServer: SupabaseClient | null = (() => {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return null;
+  try {
+    return createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+  } catch (err) {
+    console.warn('Skipping server Supabase initialization:', err);
+    return null;
+  }
+})();
 
 interface SupabaseShipmentRow {
   awb: string;

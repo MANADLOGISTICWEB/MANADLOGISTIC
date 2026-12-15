@@ -9,11 +9,52 @@ import {
   type TrackingStatusTone,
 } from '../data/trackingUtils';
 
-const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim();
-const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
+function parseSafeSupabaseUrl(raw: string | undefined): string | null {
+  const cleaned = (raw || '').trim().replace(/^['"]|['"]$/g, '');
+  if (!cleaned || /^MY_/i.test(cleaned) || /placeholder|your[-_]/i.test(cleaned)) {
+    return null;
+  }
+  const withScheme =
+    /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(cleaned) ? `https://${cleaned}` : cleaned;
+  try {
+    const parsed = new URL(withScheme);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+    if (!parsed.hostname || (parsed.hostname !== 'localhost' && !parsed.hostname.includes('.'))) {
+      return null;
+    }
+    return parsed.origin;
+  } catch {
+    return null;
+  }
+}
 
-export const supabase: SupabaseClient | null =
-  supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey) : null;
+function parseSafeSupabaseKey(raw: string | undefined): string | null {
+  const cleaned = (raw || '').trim().replace(/^['"]|['"]$/g, '');
+  if (!cleaned || /^MY_/i.test(cleaned) || /placeholder|your[-_]/i.test(cleaned)) {
+    return null;
+  }
+  return cleaned;
+}
+
+function createSafeSupabaseClient(
+  rawUrl: string | undefined,
+  rawKey: string | undefined
+): SupabaseClient | null {
+  const validUrl = parseSafeSupabaseUrl(rawUrl);
+  const validKey = parseSafeSupabaseKey(rawKey);
+  if (!validUrl || !validKey) return null;
+  try {
+    return createClient(validUrl, validKey);
+  } catch (err) {
+    console.warn('Skipping Supabase client initialization:', err);
+    return null;
+  }
+}
+
+export const supabase: SupabaseClient | null = createSafeSupabaseClient(
+  import.meta.env.VITE_SUPABASE_URL,
+  import.meta.env.VITE_SUPABASE_ANON_KEY
+);
 
 export const isSupabaseConfigured = Boolean(supabase);
 
