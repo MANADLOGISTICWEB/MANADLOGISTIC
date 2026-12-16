@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="intlTitle intlDesc">
+  <title id="intlTitle">International Courier &amp; Air Freight</title>
+  <desc id="intlDesc">Global air cargo jet ascending over globe meridians with international customs airwaybill and airfreight container.</desc>
+  <defs>
+    <linearGradient id="intlSky" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2C59"/>
+      <stop offset="60%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="400" fill="url(#intlSky)"/>
+
+  <!-- Globe Grid Arcs (Bottom Right) -->
+  <circle cx="470" cy="360" r="240" fill="#172554" stroke="#60A5FA" stroke-width="2" stroke-opacity="0.45"/>
+  <ellipse cx="470" cy="360" rx="150" ry="240" stroke="#60A5FA" stroke-width="1.5" stroke-opacity="0.35"/>
+  <ellipse cx="470" cy="360" rx="240" ry="110" stroke="#60A5FA" stroke-width="1.5" stroke-opacity="0.35"/>
+  <path d="M135 288 Q305 162 528 190" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+  <!-- Global Waypoint Pins -->
+  <circle cx="135" cy="288" r="8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="342" cy="196" r="7" fill="#34D399" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="528" cy="190" r="8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5"/>
+
+  <!-- Cargo Jet Vector (Center-Top) -->
+  <g transform="translate(230, 86) rotate(-14)">
+    <!-- Contrail -->
+    <path d="M-150 66 H-18" stroke="#FDE68A" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"/>
+    <path d="M-125 80 H-28" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.6"/>
+    <!-- Tail Fin -->
+    <path d="M10 42 L-8 8 H18 L44 42 Z" fill="#F59E0B"/>
+    <!-- Far Wing -->
+    <path d="M68 48 L110 14 H134 L106 48 Z" fill="#93C5FD"/>
+    <!-- Fuselage -->
+    <path d="M4 46 H166 C188 46 206 55 212 64 C202 74 186 78 166 78 H14 L4 62 Z" fill="#FFFFFF"/>
+    <rect x="44" y="56" width="110" height="5" rx="2.5" fill="#1D4ED8"/>
+    <path d="M174 52 H192 C198 52 203 56 205 60 H174 V52 Z" fill="#0F2C59"/>
+    <!-- Near Wing -->
+    <path d="M74 68 L36 112 H66 L112 68 Z" fill="#E2E8F0"/>
+    <!-- Turbine -->
+    <rect x="74" y="84" width="24" height="12" rx="6" fill="#0F2C59"/>
+  </g>
+
+  <!-- Air Freight ULD Container & AWB Card (Bottom Left) -->
+  <g transform="translate(46, 250)">
+    <path d="M12 18 H128 L152 46 V112 H12 V18 Z" fill="#F8FAFC" stroke="#93C5FD" stroke-width="2"/>
+    <rect x="26" y="34" width="84" height="10" rx="3" fill="#1D4ED8"/>
+    <rect x="26" y="54" width="64" height="8" rx="3" fill="#CBD5E1"/>
+    <rect x="26" y="70" width="94" height="28" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <rect x="34" y="78" width="44" height="12" rx="2" fill="#F59E0B"/>
+    <rect x="86" y="78" width="24" height="12" rx="2" fill="#0F2C59"/>
+  </g>
+</svg>

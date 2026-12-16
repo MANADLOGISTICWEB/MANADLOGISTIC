@@ -38,7 +38,6 @@ export function ResilientImage({
     <img
       src={src}
       alt={alt}
-      referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
     />
@@ -73,7 +72,6 @@ export function LogoMark({ src, alt, className = 'h-11 sm:h-12 w-auto object-con
     <img
       src={src}
       alt={alt}
-      referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
     />

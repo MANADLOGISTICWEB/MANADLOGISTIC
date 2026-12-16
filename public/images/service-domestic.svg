@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="domTitle domDesc">
+  <title id="domTitle">Domestic Courier Network Across India</title>
+  <desc id="domDesc">Pan-India express parcel routes connecting Mumbai, Delhi, Bengaluru, Kolkata, and Hyderabad with a MANAD courier van.</desc>
+  <defs>
+    <linearGradient id="domBg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <pattern id="domGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#93C5FD" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="400" fill="url(#domBg)"/>
+  <rect width="640" height="400" fill="url(#domGrid)"/>
+
+  <!-- Stylized Pan-India Express Corridor Polygon -->
+  <path d="M350 48 L412 86 L474 128 L538 158 L516 206 L446 254 L394 342 L344 350 L294 278 L254 202 L276 132 L314 82 Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Express Route Arcs -->
+  <path d="M294 224 Q332 150 364 114" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>
+  <path d="M294 224 Q330 264 366 300" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M294 224 Q395 212 478 188" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M364 114 Q426 144 478 188" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+
+  <!-- City Hub Nodes -->
+  <circle cx="294" cy="224" r="9" fill="#0F2C59" stroke="#F59E0B" stroke-width="3"/>
+  <circle cx="364" cy="114" r="7" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="478" cy="188" r="7" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="366" cy="300" r="7" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="368" cy="242" r="5" fill="#F59E0B"/>
+
+  <!-- Road Strip & Express Courier Van (Bottom Left) -->
+  <rect x="0" y="346" width="640" height="54" fill="#0F2C59"/>
+  <line x1="20" y1="374" x2="620" y2="374" stroke="#F59E0B" stroke-width="2" stroke-dasharray="18 14"/>
+
+  <g transform="translate(52, 232)">
+    <!-- Speed Lines -->
+    <rect x="-26" y="36" width="22" height="5" rx="2.5" fill="#F59E0B"/>
+    <rect x="-36" y="52" width="32" height="5" rx="2.5" fill="#F59E0B"/>
+    <!-- Van Body -->
+    <rect x="4" y="16" width="128" height="84" rx="8" fill="#1D4ED8"/>
+    <path d="M132 32 H166 C174 32 182 38 186 46 L198 72 V92 C198 96 194 100 190 100 H132 V32 Z" fill="#0F2C59"/>
+    <path d="M142 42 H164 C169 42 174 46 177 52 L185 68 H142 V42 Z" fill="#DBEAFE"/>
+    <rect x="4" y="80" width="128" height="9" fill="#F59E0B"/>
+    <text x="68" y="60" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="18" letter-spacing="1.5" fill="#FFFFFF">MANAD</text>
+    <!-- Wheels -->
+    <circle cx="44" cy="106" r="18" fill="#0F2C59" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="44" cy="106" r="7" fill="#E2E8F0"/>
+    <circle cx="164" cy="106" r="18" fill="#0F2C59" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="164" cy="106" r="7" fill="#E2E8F0"/>
+  </g>
+</svg>

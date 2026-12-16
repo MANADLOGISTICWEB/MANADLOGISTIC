@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" role="img" aria-labelledby="cargoTitle cargoDesc">
+  <title id="cargoTitle">Cargo &amp; Bulk Commercial Logistics</title>
+  <desc id="cargoDesc">Heavy commercial warehouse with palletized bulk freight, steel racking, and electric forklift loading cargo.</desc>
+  <defs>
+    <linearGradient id="cargoBg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="400" fill="url(#cargoBg)"/>
+  <rect x="0" y="330" width="640" height="70" fill="#CBD5E1"/>
+
+  <!-- Industrial Steel Pallet Racking (Background) -->
+  <rect x="44" y="42" width="12" height="288" fill="#0F2C59"/>
+  <rect x="278" y="42" width="12" height="288" fill="#0F2C59"/>
+  <rect x="512" y="42" width="12" height="288" fill="#0F2C59"/>
+
+  <rect x="44" y="110" width="480" height="12" fill="#F59E0B"/>
+  <rect x="44" y="214" width="480" height="12" fill="#F59E0B"/>
+
+  <!-- Upper Rack Pallets -->
+  <rect x="68" y="54" width="90" height="48" rx="4" fill="#1D4ED8"/>
+  <rect x="170" y="46" width="94" height="56" rx="4" fill="#D97706"/>
+  <rect x="64" y="102" width="204" height="8" fill="#78350F"/>
+
+  <rect x="304" y="50" width="94" height="52" rx="4" fill="#F59E0B"/>
+  <rect x="408" y="58" width="92" height="44" rx="4" fill="#1E3A8A"/>
+  <rect x="300" y="102" width="204" height="8" fill="#78350F"/>
+
+  <!-- Middle Rack Pallets -->
+  <rect x="68" y="148" width="96" height="58" rx="4" fill="#D97706"/>
+  <rect x="174" y="156" width="90" height="50" rx="4" fill="#0F2C59"/>
+  <rect x="64" y="206" width="204" height="8" fill="#78350F"/>
+
+  <!-- Foreground Heavy Pallet Stack (Left) -->
+  <rect x="66" y="314" width="174" height="16" rx="2" fill="#78350F"/>
+  <rect x="74" y="242" width="76" height="72" rx="4" fill="#F59E0B"/>
+  <rect x="156" y="234" width="78" height="80" rx="4" fill="#D97706"/>
+  <rect x="88" y="256" width="32" height="18" rx="2" fill="#FFFFFF"/>
+  <rect x="170" y="250" width="34" height="20" rx="2" fill="#FFFFFF"/>
+
+  <!-- Forklift Carrying Bulk Cargo Crate (Right) -->
+  <g transform="translate(306, 172)">
+    <!-- Mast -->
+    <rect x="92" y="-12" width="12" height="156" rx="2" fill="#0F2C59"/>
+    <rect x="108" y="18" width="8" height="126" fill="#334155"/>
+    <!-- Forks -->
+    <path d="M4 116 H96 V128 H4 C0 128 0 116 4 116 Z" fill="#475569"/>
+    <!-- Pallet & Bulk Crate on Forks -->
+    <rect x="6" y="102" width="84" height="14" rx="2" fill="#78350F"/>
+    <rect x="10" y="26" width="76" height="76" rx="4" fill="#1D4ED8"/>
+    <rect x="10" y="54" width="76" height="10" fill="#F59E0B"/>
+    <rect x="24" y="34" width="32" height="14" rx="2" fill="#FFFFFF"/>
+
+    <!-- Forklift Chassis & Cab -->
+    <path d="M104 78 H222 C234 78 242 86 244 98 L248 134 H104 V78 Z" fill="#F59E0B"/>
+    <path d="M124 20 H198 L216 78 H124 V20 Z" stroke="#0F2C59" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="150" y="56" width="32" height="22" rx="4" fill="#0F2C59"/>
+    <!-- Rear Counterweight -->
+    <rect x="206" y="88" width="38" height="44" rx="6" fill="#0F2C59"/>
+    <!-- Wheels -->
+    <circle cx="132" cy="142" r="24" fill="#0F2C59"/>
+    <circle cx="132" cy="142" r="10" fill="#E2E8F0"/>
+    <circle cx="222" cy="142" r="20" fill="#0F2C59"/>
+    <circle cx="222" cy="142" r="8" fill="#E2E8F0"/>
+  </g>
+</svg>
