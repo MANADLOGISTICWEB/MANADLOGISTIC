@@ -58,6 +58,29 @@ export const supabase: SupabaseClient | null = createSafeSupabaseClient(
 
 export const isSupabaseConfigured = Boolean(supabase);
 
+const AUTHORIZED_STAFF_EMAIL = 'manadexpress.courierandcargo@gmail.com';
+export const ACCESS_DENIED_MESSAGE =
+  'Access Denied: You are not authorized to access the Staff Dispatch Portal.';
+
+export function isAuthorizedStaffEmail(email: string | null | undefined): boolean {
+  return (email || '').trim().toLowerCase() === AUTHORIZED_STAFF_EMAIL;
+}
+
+async function assertAuthorizedStaffSession(): Promise<Session> {
+  if (!supabase) {
+    throw new Error('Supabase is not configured.');
+  }
+  const { data } = await supabase.auth.getSession();
+  const activeSession = data.session;
+  if (!activeSession || !isAuthorizedStaffEmail(activeSession.user?.email)) {
+    if (activeSession) {
+      await supabase.auth.signOut();
+    }
+    throw new Error(ACCESS_DENIED_MESSAGE);
+  }
+  return activeSession;
+}
+
 export const PUBLIC_SHIPMENT_COLUMNS = [
   'awb',
   'aliases',
@@ -329,16 +352,33 @@ export async function lookupPublicShipmentInSupabase(
 export async function getStaffSession(): Promise<Session | null> {
   if (!supabase) return null;
   const { data } = await supabase.auth.getSession();
-  return data.session;
+  const activeSession = data.session;
+  if (!activeSession) return null;
+  if (!isAuthorizedStaffEmail(activeSession.user?.email)) {
+    await supabase.auth.signOut();
+    return null;
+  }
+  return activeSession;
 }
 
 export async function signInStaffWithSupabase(email: string, password: string): Promise<Session> {
   if (!supabase) {
     throw new Error('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
   }
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  const normalizedEmail = email.trim().toLowerCase();
+  if (!isAuthorizedStaffEmail(normalizedEmail)) {
+    throw new Error(ACCESS_DENIED_MESSAGE);
+  }
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: normalizedEmail,
+    password,
+  });
   if (error || !data.session) {
     throw new Error(error?.message || 'Invalid staff email or password.');
+  }
+  if (!isAuthorizedStaffEmail(data.session.user?.email)) {
+    await supabase.auth.signOut();
+    throw new Error(ACCESS_DENIED_MESSAGE);
   }
   return data.session;
 }
@@ -350,6 +390,7 @@ export async function signOutStaffFromSupabase(): Promise<void> {
 
 export async function listShipmentsFromSupabase(): Promise<ShipmentTrackingEntry[]> {
   if (!supabase) return [];
+  await assertAuthorizedStaffSession();
   const { data, error } = await supabase
     .from('shipments')
     .select('*')
@@ -368,6 +409,7 @@ export async function upsertShipmentsToSupabase(
   if (!supabase) {
     throw new Error('Supabase is not configured.');
   }
+  await assertAuthorizedStaffSession();
   const deduped = new Map<string, SupabaseShipmentRow>();
   for (const item of entries) {
     const row = entryToSupabaseRow(item);
@@ -397,6 +439,7 @@ export async function upsertShipmentsToSupabase(
 
 export async function deleteShipmentFromSupabase(awb: string): Promise<void> {
   if (!supabase) return;
+  await assertAuthorizedStaffSession();
   const clean = normalizeAwb(awb);
   const { error } = await supabase.from('shipments').delete().eq('awb', clean);
   if (error) {
@@ -452,6 +495,7 @@ export async function submitInquiryToSupabase(
 
 export async function listInquiriesFromSupabase(): Promise<CustomerInquiry[]> {
   if (!supabase) return [];
+  await assertAuthorizedStaffSession();
   const { data, error } = await supabase
     .from('inquiries')
     .select('*')
@@ -469,6 +513,7 @@ export async function updateInquiryStatusInSupabase(
   status: InquiryStatus
 ): Promise<void> {
   if (!supabase) return;
+  await assertAuthorizedStaffSession();
   const { error } = await supabase
     .from('inquiries')
     .update({ status, updated_at: new Date().toISOString() })
@@ -481,6 +526,7 @@ export async function updateInquiryStatusInSupabase(
 
 export async function deleteInquiryFromSupabase(referenceId: string): Promise<void> {
   if (!supabase) return;
+  await assertAuthorizedStaffSession();
   const { error } = await supabase.from('inquiries').delete().eq('reference_id', referenceId);
   if (error) {
     throw new Error(`Could not delete inquiry: ${error.message}`);

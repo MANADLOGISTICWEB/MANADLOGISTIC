@@ -563,7 +563,7 @@ export function TariffCalculator({ onApplyToQuote }: TariffCalculatorProps) {
               : 'Loading Pincode Directory…'}
           </span>
           <a
-            href="/assets/aistudio/Manad_Logistic_Services_Standard_Quotation_2026_c28d0e82.pdf"
+            href="/Manad_Logistic_Standard_Quotation_2026.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-golden-yellow hover:underline font-medium whitespace-nowrap shrink-0"

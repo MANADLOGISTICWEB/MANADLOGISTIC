@@ -26,9 +26,11 @@ import {
   ShipmentTrackingEntry,
 } from '../data/trackingUtils';
 import {
+  ACCESS_DENIED_MESSAGE,
   deleteInquiryFromSupabase,
   deleteShipmentFromSupabase,
   getStaffSession,
+  isAuthorizedStaffEmail,
   isSupabaseConfigured,
   listInquiriesFromSupabase,
   listShipmentsFromSupabase,
@@ -133,7 +135,9 @@ export function DispatchUploadPortal({ onPreviewAwb }: DispatchUploadPortalProps
   const [formCustody, setFormCustody] = useState('');
   const [singleFormMsg, setSingleFormMsg] = useState<string | null>(null);
 
-  const isPortalUnlocked = isSupabaseConfigured ? Boolean(session) : localPreviewActive;
+  const isPortalUnlocked = isSupabaseConfigured
+    ? Boolean(session && isAuthorizedStaffEmail(session.user?.email))
+    : Boolean(localPreviewActive && isAuthorizedStaffEmail(staffEmail));
 
   useEffect(() => {
     if (!supabase) {
@@ -143,17 +147,31 @@ export function DispatchUploadPortal({ onPreviewAwb }: DispatchUploadPortalProps
 
     let mounted = true;
     void getStaffSession().then((activeSession) => {
-      if (mounted) {
+      if (!mounted) return;
+      if (activeSession && !isAuthorizedStaffEmail(activeSession.user?.email)) {
+        void signOutStaffFromSupabase();
+        setSession(null);
+        setRecords([]);
+        setInquiries([]);
+        setAuthError(ACCESS_DENIED_MESSAGE);
+      } else {
         setSession(activeSession);
-        setAuthChecked(true);
       }
+      setAuthChecked(true);
     });
 
     const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      if (mounted) {
+      if (!mounted) return;
+      if (nextSession && !isAuthorizedStaffEmail(nextSession.user?.email)) {
+        void signOutStaffFromSupabase();
+        setSession(null);
+        setRecords([]);
+        setInquiries([]);
+        setAuthError(ACCESS_DENIED_MESSAGE);
+      } else {
         setSession(nextSession);
-        setAuthChecked(true);
       }
+      setAuthChecked(true);
     });
 
     return () => {
@@ -226,20 +244,42 @@ export function DispatchUploadPortal({ onPreviewAwb }: DispatchUploadPortalProps
     e.preventDefault();
     setAuthError(null);
 
+    const emailNormalized = staffEmail.trim().toLowerCase();
+    if (!emailNormalized) {
+      setAuthError('Please enter your authorized staff email address.');
+      return;
+    }
+
+    if (!isAuthorizedStaffEmail(emailNormalized)) {
+      setStaffPassword('');
+      setSession(null);
+      setLocalPreviewActive(false);
+      setRecords([]);
+      setInquiries([]);
+      setAuthError(ACCESS_DENIED_MESSAGE);
+      return;
+    }
+
     if (!isSupabaseConfigured) {
+      setStaffEmail(emailNormalized);
       setLocalPreviewActive(true);
       return;
     }
 
-    const emailTrimmed = staffEmail.trim();
-    if (!emailTrimmed || !staffPassword) {
-      setAuthError('Please enter your Supabase staff email and password.');
+    if (!staffPassword) {
+      setAuthError('Please enter your staff password.');
       return;
     }
 
     setAuthBusy(true);
     try {
-      const signedInSession = await signInStaffWithSupabase(emailTrimmed, staffPassword);
+      const signedInSession = await signInStaffWithSupabase(emailNormalized, staffPassword);
+      if (!isAuthorizedStaffEmail(signedInSession.user?.email)) {
+        await signOutStaffFromSupabase();
+        setSession(null);
+        setAuthError(ACCESS_DENIED_MESSAGE);
+        return;
+      }
       setSession(signedInSession);
       setStaffPassword('');
     } catch (err) {
@@ -255,7 +295,9 @@ export function DispatchUploadPortal({ onPreviewAwb }: DispatchUploadPortalProps
       setSession(null);
     } else {
       setLocalPreviewActive(false);
+      setStaffEmail('');
     }
+    setAuthError(null);
     setRecords([]);
     setInquiries([]);
   };
@@ -546,7 +588,7 @@ export function DispatchUploadPortal({ onPreviewAwb }: DispatchUploadPortalProps
               type="email"
               value={staffEmail}
               onChange={(e) => setStaffEmail(e.target.value)}
-              placeholder="Staff email (e.g. mangesh.tawari@manadexpress.in)"
+              placeholder="Authorized staff email"
               aria-label="Staff Email"
               autoComplete="username"
               className="sm:col-span-5 px-3.5 py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-deep-navy font-body text-body-md focus:border-light-primary focus:outline-none"
@@ -572,13 +614,22 @@ export function DispatchUploadPortal({ onPreviewAwb }: DispatchUploadPortalProps
             </button>
           </div>
         ) : (
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <input
+              type="email"
+              value={staffEmail}
+              onChange={(e) => setStaffEmail(e.target.value)}
+              placeholder="Authorized staff email"
+              aria-label="Staff Email"
+              autoComplete="username"
+              className="sm:col-span-8 px-3.5 py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-deep-navy font-body text-body-md focus:border-light-primary focus:outline-none"
+            />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-md font-semibold hover:bg-deep-navy transition-colors duration-150 whitespace-nowrap shrink-0"
+              className="sm:col-span-4 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-md font-semibold hover:bg-deep-navy transition-colors duration-150 whitespace-nowrap shrink-0"
             >
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                inventory
+                lock_open
               </span>
               <span>Open Local Browser Workspace</span>
             </button>
@@ -601,7 +652,7 @@ export function DispatchUploadPortal({ onPreviewAwb }: DispatchUploadPortalProps
         <div className="flex flex-col gap-1">
           <span className="font-body text-label-sm text-success uppercase tracking-wider font-semibold">
             {isSupabaseConfigured && session
-              ? `Connected to Supabase (${session.user.email || 'Staff'})`
+              ? 'Connected to Supabase (Authorized Staff)'
               : 'Local Browser Preview Mode'}
           </span>
           <h3 className="font-headline text-title-lg text-deep-navy">
