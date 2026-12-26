@@ -480,12 +480,12 @@ export function downloadManadQuotePdf(payload: QuotePdfPayload): string {
     y += noteLines.length * 4.2 + 8;
   }
 
-  // Key Terms & NEFT Bank Details Footer
-  ensureSpace(34);
+  // Key Terms & Volumetric Rider Footer
+  ensureSpace(28);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8.5);
   doc.setTextColor(...NAVY);
-  doc.text('KEY TERMS, VOLUMETRIC RIDER & PAYMENT DETAILS', margin, y);
+  doc.text('KEY TERMS & VOLUMETRIC RIDER', margin, y);
   y += 4.2;
 
   const terms = [
@@ -493,7 +493,6 @@ export function downloadManadQuotePdf(payload: QuotePdfPayload): string {
     '2. Weight Variation Rider: Final billing reflects verified dead weight or volumetric dimensions upon pickup & hub measurement.',
     '3. FOV & E-Way Bill: FOV charges @ 0.3% apply for E-Way Bill processing on invoices > Rs. 49,999/-. Transit insurance optional @ 0.5% (Min. Rs. 75/-).',
     '4. Pickup Cutoff & Volume Rebate: Share booking details & photos by 12:00 PM for same-day pickup. 3% Cash Back applies >= Rs. 2,00,000/- monthly freight.',
-    '5. NEFT Payment Details: KOTAK MAHINDRA BANK | A/c No.: 9945276242 | IFSC: KKBK0001349 | Branch: KATRAP NAKA, BADLAPUR.',
   ];
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7.6);
