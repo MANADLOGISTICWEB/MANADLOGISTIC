@@ -45,6 +45,9 @@ export interface ShipmentTrackingEntry {
   milestones: TrackingMilestone[];
   updatedAt: string;
   isSample?: boolean;
+  source?: 'portal' | 'manual';
+  hasFromDetails?: boolean;
+  hasToDetails?: boolean;
 }
 
 /**

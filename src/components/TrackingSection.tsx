@@ -8,6 +8,7 @@ import {
   normalizeAwb,
   ShipmentTrackingEntry,
 } from '../data/trackingUtils';
+import { lookupLivePortalShipment } from '../lib/portalTracking';
 import { lookupPublicShipmentInSupabase } from '../lib/supabase';
 import { DispatchUploadPortal } from './DispatchUploadPortal';
 
@@ -49,15 +50,21 @@ export function TrackingSection() {
     setSearching(true);
 
     try {
+      const portalMatch = await lookupLivePortalShipment(clean);
+      if (portalMatch) {
+        setActiveRecord(portalMatch);
+        return;
+      }
+
       const supabaseMatch = await lookupPublicShipmentInSupabase(clean);
       if (supabaseMatch) {
-        setActiveRecord(supabaseMatch);
+        setActiveRecord({ ...supabaseMatch, source: 'manual' });
         return;
       }
 
       const localMatch = lookupLocalTracking(clean);
       if (localMatch) {
-        setActiveRecord(localMatch);
+        setActiveRecord({ ...localMatch, source: 'manual' });
         return;
       }
 
@@ -68,13 +75,13 @@ export function TrackingSection() {
           (item.aliases || []).some((a) => normalizeAwb(a) === clean)
       );
       if (fromTemplate) {
-        setActiveRecord(fromTemplate);
+        setActiveRecord({ ...fromTemplate, source: 'manual' });
         return;
       }
 
       const fallback = SEED_MAP[clean];
       if (fallback) {
-        setActiveRecord(fallback);
+        setActiveRecord({ ...fallback, source: 'manual' });
       } else {
         setActiveRecord(null);
         setNotFoundMessage(
@@ -84,7 +91,7 @@ export function TrackingSection() {
     } catch {
       const localMatch = lookupLocalTracking(clean);
       if (localMatch) {
-        setActiveRecord(localMatch);
+        setActiveRecord({ ...localMatch, source: 'manual' });
         return;
       }
       const templateRecords = await loadBuiltInTemplateShipments();
@@ -95,7 +102,7 @@ export function TrackingSection() {
       );
       const fallback = fromTemplate || SEED_MAP[clean];
       if (fallback) {
-        setActiveRecord(fallback);
+        setActiveRecord({ ...fallback, source: 'manual' });
       } else {
         setActiveRecord(null);
         setNotFoundMessage(
@@ -136,6 +143,13 @@ export function TrackingSection() {
       : activeRecord?.statusTone === 'warning'
         ? 'bg-warning-container text-on-warning-container'
         : 'bg-light-primary-container text-light-on-primary-container';
+
+  const isPortalRecord = activeRecord?.source === 'portal';
+  const showFromDetails = !isPortalRecord || Boolean(activeRecord?.hasFromDetails);
+  const showToDetails = !isPortalRecord || Boolean(activeRecord?.hasToDetails);
+  const showAddressGrid = showFromDetails || showToDetails;
+  const showPortalExtraRow =
+    isPortalRecord && Boolean(activeRecord?.material || activeRecord?.custodyConfirmedBy);
 
   return (
     <section id="track-shipment" className="scroll-mt-24 py-12 lg:py-16 bg-light-background">
@@ -178,7 +192,7 @@ export function TrackingSection() {
                   setAwbInput(e.target.value);
                   if (validationError) setValidationError(null);
                 }}
-                placeholder="Enter your TRACK ID / AWB (e.g. CRN0110202601)"
+                placeholder="Enter your TRACK ID / AWB (e.g. SF47203788460 or CRN0110202601)"
                 aria-label="Tracking ID or AWB"
                 className="w-full pl-11 pr-4 py-3.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-deep-navy placeholder:text-supporting-grey font-mono text-mono-md focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none"
               />
@@ -317,57 +331,133 @@ export function TrackingSection() {
                 </div>
               </div>
 
+              {isPortalRecord && (
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+                  <div className="inline-flex items-center gap-2 font-body text-label-sm font-medium text-deep-navy">
+                    <span
+                      className="material-symbols-outlined text-title-md text-light-primary"
+                      aria-hidden="true"
+                    >
+                      sync
+                    </span>
+                    <span>Live Carrier Tracking • Synced via MANAD Portal</span>
+                  </div>
+                  {(activeRecord.material || activeRecord.boxes) && (
+                    <span className="font-body text-body-sm text-light-on-surface-variant">
+                      {[
+                        activeRecord.material,
+                        activeRecord.boxes
+                          ? `${activeRecord.boxes} Parcel${activeRecord.boxes === '1' ? '' : 's'}`
+                          : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </span>
+                  )}
+                </div>
+              )}
+
               {/* Consignor / Consignee / Material / Custody Details */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-light-surface-container-lowest p-4 rounded-md border border-light-outline-variant">
-                <div className="flex flex-col gap-1">
-                  <span className="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">
-                    From (Pickup Details)
-                  </span>
-                  <p className="font-body text-label-md text-deep-navy">
-                    {activeRecord.fromContactName || activeRecord.origin}
-                    {activeRecord.fromCity ? ` · ${activeRecord.origin}` : ''}
-                  </p>
-                  {activeRecord.fromAddress && (
-                    <p className="font-body text-body-sm text-light-on-surface-variant">
-                      {activeRecord.fromAddress}
-                    </p>
+              {(!isPortalRecord || showAddressGrid || showPortalExtraRow) && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-light-surface-container-lowest p-4 rounded-md border border-light-outline-variant">
+                  {showFromDetails && (
+                    <div className="flex flex-col gap-1">
+                      <span className="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">
+                        From (Pickup Details)
+                      </span>
+                      <p className="font-body text-label-md text-deep-navy">
+                        {activeRecord.fromContactName || activeRecord.origin}
+                        {activeRecord.fromCity &&
+                        activeRecord.fromContactName &&
+                        activeRecord.origin
+                          ? ` · ${activeRecord.origin}`
+                          : ''}
+                      </p>
+                      {activeRecord.fromAddress && (
+                        <p className="font-body text-body-sm text-light-on-surface-variant">
+                          {activeRecord.fromAddress}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {showToDetails && (
+                    <div className="flex flex-col gap-1">
+                      <span className="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">
+                        To (Delivery Details)
+                      </span>
+                      <p className="font-body text-label-md text-deep-navy">
+                        {activeRecord.toContactName || activeRecord.destination}
+                        {activeRecord.toCity &&
+                        activeRecord.toContactName &&
+                        activeRecord.destination
+                          ? ` · ${activeRecord.destination}`
+                          : ''}
+                      </p>
+                      {activeRecord.toAddress && (
+                        <p className="font-body text-body-sm text-light-on-surface-variant">
+                          {activeRecord.toAddress}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {!isPortalRecord ? (
+                    <>
+                      <div className="flex flex-col gap-1 pt-2 border-t border-light-outline-variant">
+                        <span className="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">
+                          Material / Contents
+                        </span>
+                        <p className="font-body text-body-sm text-deep-navy font-medium">
+                          {activeRecord.material || 'Parcel'} ({activeRecord.boxes || '1'} Parcel
+                          {activeRecord.boxes === '1' ? '' : 's'})
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col gap-1 pt-2 border-t border-light-outline-variant">
+                        <span className="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">
+                          Custody Confirmation at Delivery
+                        </span>
+                        <p className="font-body text-body-sm text-deep-navy font-medium">
+                          {activeRecord.custodyConfirmedBy || 'Pending final custody sign-off'}
+                        </p>
+                      </div>
+                    </>
+                  ) : (
+                    showPortalExtraRow && (
+                      <>
+                        {activeRecord.material && (
+                          <div
+                            className={`flex flex-col gap-1 ${showAddressGrid ? 'pt-2 border-t border-light-outline-variant' : ''}`}
+                          >
+                            <span className="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">
+                              Material / Contents
+                            </span>
+                            <p className="font-body text-body-sm text-deep-navy font-medium">
+                              {activeRecord.material}
+                              {activeRecord.boxes
+                                ? ` (${activeRecord.boxes} Parcel${activeRecord.boxes === '1' ? '' : 's'})`
+                                : ''}
+                            </p>
+                          </div>
+                        )}
+                        {activeRecord.custodyConfirmedBy && (
+                          <div
+                            className={`flex flex-col gap-1 ${showAddressGrid ? 'pt-2 border-t border-light-outline-variant' : ''}`}
+                          >
+                            <span className="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">
+                              Custody Confirmation at Delivery
+                            </span>
+                            <p className="font-body text-body-sm text-deep-navy font-medium">
+                              {activeRecord.custodyConfirmedBy}
+                            </p>
+                          </div>
+                        )}
+                      </>
+                    )
                   )}
                 </div>
-
-                <div className="flex flex-col gap-1">
-                  <span className="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">
-                    To (Delivery Details)
-                  </span>
-                  <p className="font-body text-label-md text-deep-navy">
-                    {activeRecord.toContactName || activeRecord.destination}
-                    {activeRecord.toCity ? ` · ${activeRecord.destination}` : ''}
-                  </p>
-                  {activeRecord.toAddress && (
-                    <p className="font-body text-body-sm text-light-on-surface-variant">
-                      {activeRecord.toAddress}
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-1 pt-2 border-t border-light-outline-variant">
-                  <span className="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">
-                    Material / Contents
-                  </span>
-                  <p className="font-body text-body-sm text-deep-navy font-medium">
-                    {activeRecord.material || 'Parcel'} ({activeRecord.boxes || '1'} Parcel
-                    {activeRecord.boxes === '1' ? '' : 's'})
-                  </p>
-                </div>
-
-                <div className="flex flex-col gap-1 pt-2 border-t border-light-outline-variant">
-                  <span className="font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">
-                    Custody Confirmation at Delivery
-                  </span>
-                  <p className="font-body text-body-sm text-deep-navy font-medium">
-                    {activeRecord.custodyConfirmedBy || 'Pending final custody sign-off'}
-                  </p>
-                </div>
-              </div>
+              )}
 
               {/* 4-Stage Tracking Milestones */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
